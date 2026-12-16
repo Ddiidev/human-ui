@@ -1,0 +1,258 @@
+main {
+  min-height: calc(100svh - 238px);
+}
+:root {
+  --display: 'Segoe UI';
+}
+header {
+  padding-block: 16px;
+}
+html[data-edition='atlas'] {
+  --display: Georgia;
+  --entrance: float-in;
+  --accent: #a33d29 !important;
+}
+[data-edition='atlas'] body {
+  background: #f6eedc;
+  color: #292441;
+  font-family: Arial, sans-serif;
+}
+[data-edition='atlas'] body:before {
+  background: radial-gradient(circle at 72% 45%, #f4d3ae, transparent 35%);
+}
+[data-edition='atlas'] #sky {
+  opacity: 0.12;
+  filter: invert(1);
+}
+[data-edition='atlas'] header {
+  border-bottom: 2px solid;
+}
+[data-edition='atlas'] .logo,
+[data-edition='atlas'] h1 {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+[data-edition='atlas'] h1 {
+  font-size: clamp(3.3rem, 6.6vw, 7rem);
+  font-weight: 400;
+}
+[data-edition='atlas'] main {
+  grid-template-columns: 40% 56%;
+  padding-block: 34px;
+}
+[data-edition='atlas'] section {
+  grid-column: 1;
+  grid-row: 1;
+}
+[data-edition='atlas'] .stage {
+  grid-column: 2;
+}
+[data-edition='atlas'] .stage:before {
+  content: '';
+  position: absolute;
+  top: 4%;
+  left: 13%;
+  width: 72%;
+  aspect-ratio: 1;
+  border: 2px solid #99402969;
+  outline: 1px solid #99402950;
+  outline-offset: 11px;
+  border-radius: 50%;
+  z-index: -1;
+}
+[data-edition='atlas'] :is(dt, footer, header > span, #planet-note) {
+  color: #51414b;
+}
+[data-edition='atlas'] dl {
+  border-block: 1px solid #a99583;
+  padding-block: 20px;
+}
+[data-edition='atlas'] dd {
+  font-family: Georgia, serif;
+}
+[data-edition='atlas'] .controls :is(button, select) {
+  color: #292441;
+  background: #fffaf0;
+  box-shadow: 0 3px 0 #be997c;
+}
+[data-edition='atlas'] .controls :is(button, select):hover {
+  background: #f6d29f;
+}
+[data-edition='atlas'] #rotate-toggle {
+  background: #a43a24;
+  color: white;
+  border-radius: 10px;
+}
+[data-edition='atlas'] .controls svg {
+  color: #2c2033;
+}
+html[data-edition='radar'] {
+  --display: Bahnschrift;
+  --accent: #83fdd2 !important;
+  --entrance: open-out;
+}
+[data-edition='radar'] body {
+  color: #d4fff1;
+  background: #041d24;
+  font-family: Bahnschrift, 'Segoe UI', sans-serif;
+}
+[data-edition='radar'] body:before {
+  background:
+    linear-gradient(#83fdd210 1px, transparent 1px) center/54px 54px,
+    linear-gradient(90deg, #83fdd210 1px, transparent 1px) center/54px 54px,
+    radial-gradient(ellipse at center, #125055, transparent 62%);
+}
+[data-edition='radar'] #sky {
+  opacity: 0.3;
+}
+[data-edition='radar'] header {
+  border-bottom: 2px solid #5bc7ac66;
+}
+[data-edition='radar'] main {
+  grid-template-columns: 28% minmax(0, 49%) 18%;
+  grid-template-rows: 1fr auto auto auto 1fr;
+  column-gap: 2%;
+  padding-block: 18px;
+}
+[data-edition='radar'] section {
+  display: contents;
+}
+[data-edition='radar'] .stage {
+  grid-area: 1/2/6/3;
+}
+[data-edition='radar'] .stage:before {
+  content: '';
+  position: absolute;
+  left: 6%;
+  top: -1%;
+  width: 88%;
+  aspect-ratio: 1;
+  z-index: -1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 15%,
+    #92ffed55 15.1% 15.4%,
+    transparent 15.5% 20%
+  );
+  outline: 2px dashed #76eddd70;
+}
+[data-edition='radar'] .eyeline {
+  align-self: end;
+  font-family: Consolas, monospace;
+  grid-area: 1/1;
+}
+[data-edition='radar'] h1 {
+  grid-area: 2/1;
+  font-size: clamp(2.6rem, 5.6vw, 5.4rem);
+  letter-spacing: -0.065em;
+}
+[data-edition='radar'] #planet-type {
+  grid-area: 3/1;
+}
+[data-edition='radar'] #planet-note {
+  grid-area: 4/1;
+  font-size: 18px;
+}
+[data-edition='radar'] dl {
+  grid-area: 1/3/6/4;
+  display: block;
+  border-left: 2px solid #84f4d744;
+  padding-left: 16%;
+  margin: 0;
+}
+[data-edition='radar'] dl div + div {
+  margin-top: 32px;
+}
+[data-edition='radar'] dd {
+  font:
+    700 clamp(21px, 1.95vw, 32px)/1.35 Consolas,
+    monospace;
+  letter-spacing: -0.06em;
+}
+[data-edition='radar'] :is(dt, footer, header > span) {
+  color: #b8dedb;
+}
+[data-edition='radar'] #rotate-toggle {
+  grid-area: 5/1;
+  align-self: start;
+  justify-self: start;
+  margin-top: 24px;
+  border-radius: 10px;
+}
+[data-edition='radar'] .controls {
+  margin-top: 10%;
+}
+[data-edition='radar'] .controls :is(button, select) {
+  background: #17535a;
+  border-radius: 12px;
+}
+[data-edition='radar'] .controls :is(button, select):hover {
+  background: #24706e;
+}
+@media (max-width: 980px) {
+  [data-edition='radar'] main {
+    display: block;
+  }
+  [data-edition='radar'] .stage {
+    max-width: 520px;
+    margin: 18px auto 30px;
+  }
+  [data-edition='radar'] .controls {
+    margin-top: 13%;
+  }
+  [data-edition='radar'] #planet-note {
+    max-width: none;
+  }
+  [data-edition='radar'] dl {
+    display: grid;
+    border: none;
+    padding: 0;
+    margin: 24px 0 0;
+  }
+  [data-edition='radar'] dl div + div {
+    margin: 0;
+  }
+  [data-edition='radar'] #rotate-toggle {
+    width: 100%;
+  }
+}
+@media (max-width: 850px) {
+  [data-edition='atlas'] main {
+    padding: 14px 0;
+  }
+  [data-edition='atlas'] h1 {
+    font-size: clamp(46px, 13vw, 76px);
+  }
+  [data-edition='atlas'] .controls {
+    margin-top: 9%;
+  }
+  [data-edition='atlas'] .stage:before {
+    left: 15%;
+    width: 70%;
+  }
+  [data-edition='atlas'] #planet-note {
+    font-size: 17px;
+  }
+  [data-edition='radar'] .eyeline {
+    font-size: 16px;
+  }
+}
+[data-motion='on'][data-edition='cosmos'] .stage {
+  animation: open-out 0.65s ease-out;
+}
+[data-motion='on'][data-edition='atlas'] .stage {
+  animation: float-in 0.62s ease-out;
+}
+[data-motion='on'][data-edition='radar'] .stage:before {
+  animation: open-out 0.8s ease-out;
+}
+[data-motion='on'] .controls button {
+  transition: translate 0.2s;
+}
+[data-motion='on'] #prev-planet:is(:focus-visible, :hover) {
+  translate: -4px 0;
+}
+[data-motion='on'] #next-planet:is(:focus-visible, :hover) {
+  translate: 4px 0;
+}

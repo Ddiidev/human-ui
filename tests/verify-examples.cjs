@@ -7,7 +7,8 @@ const { chromium } = require(
 );
 const root = path.resolve(__dirname, '..');
 const examples = path.join(root, 'examples');
-const origin = 'http://localhost/';
+const origin = 'http://localhost/human-ui/';
+const base = new URL(origin).pathname;
 const update = process.argv.includes('--previews');
 const report = process.env.HUMAN_UI_EVIDENCE;
 const routes = ['index.html'];
@@ -58,6 +59,7 @@ async function inspect(page, route, width) {
     return {
       overflow: document.documentElement.scrollWidth - innerWidth,
       ids: [...document.querySelectorAll('[id]')].map((el) => el.id),
+      editions: [...document.querySelectorAll('#directions [data-edition]')].map((el) => el.dataset.edition),
       links: [...document.links].map((a) => a.href),
       title: document.title,
       headings: [...document.querySelectorAll('h1')].filter((el) => el.offsetWidth > 0).length,
@@ -86,14 +88,17 @@ async function inspect(page, route, width) {
 async function capture(page) {
   const dest = path.join(examples, 'previews');
   fs.mkdirSync(dest, { recursive: true });
-  const previews = routes
-    .filter((r) => r.endsWith('/index.html'))
-    .flatMap((r) =>
-      r === 'dobra/index.html'
-        ? ['cartaz', 'revista', 'luz'].map((id) => [r + '#' + id, 'dobra-' + id])
-        : [[r, r.split('/')[0]]],
+  const gallery = await page.context().browser().newPage({ javaScriptEnabled: false });
+  await gallery.setContent(fs.readFileSync(path.join(examples, 'index.html'), 'utf8'));
+  const previews = await gallery
+    .locator('[data-preview]')
+    .evaluateAll((images) =>
+      images.map((img) => [img.closest('a').getAttribute('href'), img.dataset.preview]),
     );
+  await gallery.close();
+  assert.equal(new Set(previews.map(([, id]) => id)).size, 21);
   for (const [route, id] of previews) {
+    assert(/^[a-z-]+$/.test(id));
     for (const mobile of [false, true]) {
       const name = id + (mobile ? '-mobile' : '') + '.jpg';
       const preview = await page
@@ -119,9 +124,9 @@ async function capture(page) {
 
 async function localFile(route) {
   const url = new URL(route.request().url());
-  const file = path.resolve(examples, '.' + decodeURIComponent(url.pathname));
+  const file = path.resolve(examples, decodeURIComponent(url.pathname.slice(base.length)));
   if (
-    url.origin + '/' !== origin ||
+    !url.href.startsWith(origin) ||
     !file.startsWith(examples + path.sep) ||
     file.split(path.sep).includes('node_modules') ||
     !/\.(html|css|js|jpg|png|svg|webp)$/i.test(file) ||
@@ -167,14 +172,22 @@ async function localFile(route) {
     for (const [source, pageInfo] of pages) {
       for (const link of pageInfo.links) {
         const target = new URL(link);
-        const dest = target.pathname.slice(1);
+        if (!target.href.startsWith(origin)) {
+          errors.push(source + ' outside demo ' + link);
+          continue;
+        }
+        const dest = target.pathname.slice(base.length);
         if (!dest.endsWith('.html')) {
           if (!fs.existsSync(path.join(examples, dest))) errors.push(source + ' missing ' + link);
           continue;
         }
         if (
           !pages.has(dest) ||
-          (target.hash && !pages.get(dest).ids.includes(decodeURIComponent(target.hash.slice(1))))
+          (target.hash &&
+            !pages
+              .get(dest)
+              .ids.concat(pages.get(dest).editions)
+              .includes(decodeURIComponent(target.hash.slice(1))))
         )
           errors.push(source + ' broken link ' + link);
       }

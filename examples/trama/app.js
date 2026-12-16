@@ -1,9 +1,22 @@
 const $ = (s) => document.querySelector(s);
-const colors = {
-  maré: ['#fff4d7', '#1647ad', '#ff6b48', '#ffbd26'],
-  jardim: ['#fff4e2', '#124333', '#78bfa4', '#f98b8c'],
-  sol: ['#f1edff', '#3d246a', '#e65f39', '#ffbb18'],
+const inks = {
+  argila: {
+    maré: ['#fbf2dc', '#763627', '#cc7046', '#386353'],
+    jardim: ['#f5dfb7', '#395d49', '#b88139', '#812916'],
+    sol: ['#fae5cd', '#a23f30', '#e6af58', '#263f58'],
+  },
+  pixel: {
+    maré: ['#18132e', '#b9a2ff', '#fa80c5', '#e5ff68'],
+    jardim: ['#142b34', '#9bffb7', '#9b9aff', '#fae767'],
+    sol: ['#300e52', '#ffbe45', '#ff587e', '#f9edff'],
+  },
+  oficina: {
+    maré: ['#fff4d7', '#1647ad', '#ff6b48', '#ffbd26'],
+    jardim: ['#fff4e2', '#124333', '#78bfa4', '#f98b8c'],
+    sol: ['#f1edff', '#3d246a', '#e65f39', '#ffbb18'],
+  },
 };
+let colors = inks[document.documentElement.dataset.edition] || inks.oficina;
 const palettes = [...document.querySelectorAll('[data-palette]')];
 const shapes = [...document.querySelectorAll('[data-shape]')];
 const undo = $('[data-undo]');
@@ -76,6 +89,7 @@ function paintTile(tile, index) {
 const tiles = state.rotations.map((_, index) => {
   const tile = document.createElement('button');
   tile.className = 'tile';
+  tile.style.setProperty('--order', Math.floor(index / 6) + (index % 6));
   tile.tabIndex = index === 0 ? 0 : -1;
   tile.onfocus = () => {
     for (const t of tiles) t.tabIndex = t === tile ? 0 : -1;
@@ -113,14 +127,20 @@ function paint() {
     b.innerHTML = art(0, b.dataset.shape) + b.textContent;
   });
 }
-palettes.forEach((b) => {
-  b.insertAdjacentHTML(
-    'afterbegin',
-    '<span class="swatch" aria-hidden="true">' +
-      colors[b.dataset.palette].map((color) => '<i style="background:' + color + '"></i>').join('') +
-      '</span>',
-  );
-});
+function loadPalette() {
+  colors = inks[document.documentElement.dataset.edition] || inks.oficina;
+  palettes.forEach((b) => {
+    b.querySelector('.swatch')?.remove();
+    b.insertAdjacentHTML(
+      'afterbegin',
+      '<span class="swatch" aria-hidden="true">' +
+        colors[b.dataset.palette].map((color) => '<i style="background:' + color + '"></i>').join('') +
+        '</span>',
+    );
+  });
+  paint();
+}
+document.addEventListener('directionchange', loadPalette);
 for (const [buttons, key] of [
   [palettes, 'palette'],
   [shapes, 'shape'],
@@ -166,4 +186,4 @@ $('[data-export]').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
 $('[data-help]').onclick = () => $('[data-help-panel]').showModal();
-paint();
+loadPalette();

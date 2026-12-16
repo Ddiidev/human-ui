@@ -1,0 +1,328 @@
+:root {
+  --display: Georgia;
+}
+.cover {
+  min-height: 100svh;
+  overflow-x: clip;
+}
+header {
+  padding-block: 1rem;
+}
+.profile header .brand {
+  color: inherit;
+}
+[data-edition='postal'] body {
+  --acid: #953521;
+  background: #f6ecd7;
+  color: #292e21;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+}
+[data-edition='postal'] :is(.brand svg, .return, h1 span) {
+  color: #953521;
+}
+[data-edition='postal'] .back {
+  background: #953521;
+  color: #fff8ed;
+}
+[data-edition='postal'] :is(.cover, .profile) :focus-visible {
+  outline-color: #225754;
+}
+[data-edition='postal'] .cover:before {
+  display: none;
+}
+[data-edition='postal'] .cover .photo {
+  position: absolute;
+  inset: calc(50% + 4rem) 6% auto auto;
+  translate: 0 -50%;
+  rotate: 4deg;
+  width: 45%;
+  height: clamp(360px, 59svh, 675px);
+  object-position: 72% center;
+  border: 15px solid #fffdf6;
+  border-bottom-width: 50px;
+  box-shadow: 0 22px 38px #4e342736;
+}
+[data-edition='postal'] .cover .story {
+  max-width: 45%;
+  padding-block: 24px 60px;
+}
+[data-edition='postal'] .cover h1 {
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(82px, 9.6vw, 166px);
+  color: #953521;
+}
+[data-edition='postal'] .eyeline {
+  letter-spacing: 0;
+}
+[data-edition='postal'] .cover .action {
+  color: white;
+}
+[data-edition='postal'] .action:hover {
+  background: #74301c;
+}
+[data-edition='postal'] .facts {
+  border-color: #292e2150;
+  width: 46%;
+  margin-bottom: 2vh;
+  display: block;
+  padding-block: 15px;
+}
+[data-edition='postal'] .facts dl {
+  gap: 14px 2vw;
+}
+[data-edition='postal'] .facts p {
+  text-align: left;
+  color: #674b3f;
+  margin-top: 16px;
+}
+[data-edition='postal'] .facts br {
+  display: block;
+}
+[data-edition='postal'] .cover main:after {
+  content: 'SERRA DA BRUMA • 01';
+  position: absolute;
+  right: 4%;
+  top: 25%;
+  max-width: 8.4em;
+  padding: 1.3em 0.5em;
+  aspect-ratio: 1;
+  border: 5px double #953521;
+  display: grid;
+  place-content: center;
+  font:
+    bold 18px/1.2 Georgia,
+    serif;
+  text-align: center;
+  border-radius: 50%;
+  rotate: 12deg;
+  background: #efb66c;
+  color: #6d281b;
+}
+[data-edition='postal'] section {
+  background: #64291b;
+  --acid: #ffdf9f;
+  border-radius: 16px;
+}
+[data-edition='postal'] .profile :is(h1, h2) {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+[data-edition='postal'] .profile .photo {
+  rotate: 3deg;
+  border: 9px solid white;
+  border-radius: 0;
+  box-shadow: 0 7px 25px #54200222;
+}
+html[data-edition='campo'] {
+  --display: Impact;
+  --entrance: reveal-left;
+}
+[data-edition='campo'] body {
+  --acid: #ffce4e;
+  background-color: #112b64;
+  background-image:
+    linear-gradient(#c1ebff12 1px, transparent 1px), linear-gradient(90deg, #c1ebff12 1px, transparent 1px);
+  background-size: 36px 36px;
+  color: #f6f9ff;
+}
+[data-edition='campo'] :is(.brand svg, .return, h1 span) {
+  color: var(--acid);
+}
+[data-edition='campo'] .cover:before {
+  display: none;
+}
+[data-edition='campo'] .cover .photo {
+  position: static;
+  order: 2;
+  width: 100%;
+  height: clamp(215px, 30svh, 390px);
+  object-position: 72% 54%;
+  border-top: 5px solid #ffce4e;
+  z-index: auto;
+}
+[data-edition='campo'] .cover main {
+  order: 1;
+  flex: 1;
+  justify-content: center;
+}
+[data-edition='campo'] .cover .story {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 14px 5%;
+  align-items: center;
+  padding-block: 2.5vw;
+}
+[data-edition='campo'] .cover h1 {
+  grid-area: 2/1/4/2;
+  margin: 0;
+}
+[data-edition='campo'] h1 {
+  font:
+    normal clamp(70px, 8vw, 136px)/0.98 Impact,
+    'Arial Narrow',
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.018em;
+}
+[data-edition='campo'] .eyeline {
+  font:
+    700 18px/1.3 Consolas,
+    monospace;
+  color: #c1ebff;
+  grid-column: 1/-1;
+}
+[data-edition='campo'] .eyeline span {
+  border: none;
+  padding: 0;
+}
+[data-edition='campo'] .action {
+  margin: 0;
+  border-radius: 10px;
+  color: #101e42;
+}
+[data-edition='campo'] .action:hover {
+  background: #ffe69b;
+}
+[data-edition='campo'] .facts {
+  border-color: #c1ebff66;
+  padding-block: 18px;
+}
+[data-edition='campo'] .facts p {
+  color: #c1ebff;
+}
+[data-edition='campo'] dt {
+  color: #c1ebff;
+}
+[data-edition='campo'] dd {
+  font:
+    bold clamp(21px, 2.3vw, 34px) Consolas,
+    monospace;
+}
+[data-edition='campo'] .back {
+  background: #c1ebff;
+  color: #112b64;
+}
+[data-edition='campo'] .profile .photo {
+  border-radius: 6px;
+}
+[data-edition='campo'] .profile h1 {
+  font-size: clamp(48px, 6.2vw, 104px);
+}
+[data-edition='campo'] .profile section {
+  background: #0a1e4a;
+  border: 2px solid #90c5fa55;
+  border-radius: 12px;
+}
+[data-edition='campo'] .plot {
+  font-family: Consolas, monospace;
+}
+:is([data-edition='postal'], [data-edition='campo']) .plot polyline {
+  stroke: var(--acid);
+}
+:is([data-edition='postal'], [data-edition='campo']) .plot stop:first-child {
+  stop-color: var(--acid);
+}
+:is([data-edition='postal'], [data-edition='campo']) .plot stop:last-child {
+  stop-color: #b7d2fd;
+}
+@media (max-width: 800px) {
+  [data-edition='postal'] .cover .photo {
+    inset: auto;
+    position: static;
+    order: 1;
+    translate: 0;
+    rotate: 2deg;
+    align-self: center;
+    width: 86%;
+    height: clamp(215px, 60vw, 340px);
+    border-width: 9px;
+    border-bottom-width: 24px;
+    margin: 10px auto 20px;
+  }
+  [data-edition='postal'] .cover main {
+    order: 2;
+  }
+  [data-edition='postal'] .cover .story {
+    max-width: none;
+    padding: 8px 0 25px;
+  }
+  [data-edition='postal'] .cover h1 {
+    font-size: clamp(42px, 11.7vw, 82px);
+    margin: 16px 0;
+    line-height: 1;
+  }
+  [data-edition='postal'] .cover h1 br {
+    display: none;
+  }
+  [data-edition='postal'] .cover main:after {
+    top: 150px;
+    right: 7%;
+    font-size: 13px;
+  }
+  [data-edition='postal'] .facts {
+    width: 100%;
+  }
+  [data-edition='postal'] .facts p {
+    flex-wrap: wrap;
+    font-size: 15px;
+  }
+  [data-edition='postal'] .profile .photo {
+    rotate: 1deg;
+  }
+  [data-edition='campo'] .cover .story {
+    display: block;
+    padding: 16px 0 22px;
+  }
+  [data-edition='campo'] .cover h1 {
+    margin: 18px 0;
+    font-size: clamp(70px, 15vw, 105px);
+  }
+  [data-edition='campo'] .cover .action {
+    margin-top: 20px;
+  }
+  [data-edition='campo'] .cover .photo {
+    height: clamp(200px, 54vw, 300px);
+  }
+  [data-edition='campo'] .eyeline {
+    font-size: 16px;
+  }
+}
+[data-motion='on'][data-edition='serra'] .cover .photo {
+  animation: approach 0.95s ease-out;
+}
+@keyframes approach {
+  from {
+    scale: 1.04;
+    clip-path: inset(2%);
+  }
+  to {
+    scale: 1;
+    clip-path: inset(0);
+  }
+}
+[data-motion='on'][data-edition='postal'] .photo {
+  animation: stamp 0.72s cubic-bezier(0.17, 0.74, 0.24, 1);
+}
+@keyframes stamp {
+  from {
+    rotate: -3deg;
+    opacity: 0.1;
+    scale: 0.85;
+  }
+}
+[data-motion='on'][data-edition='postal'] .facts {
+  animation: float-in 0.55s ease-out;
+}
+[data-motion='on'][data-edition='campo'] .photo {
+  animation: reveal-left 0.85s ease-out;
+}
+[data-motion='on'][data-edition='campo'] .plot polyline {
+  stroke-dasharray: 1300;
+  animation: trace 1.24s ease-out;
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1300;
+  }
+}

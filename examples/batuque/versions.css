@@ -1,0 +1,275 @@
+header {
+  padding-block: 16px;
+}
+[data-motion='on'] .step {
+  transition:
+    transform 0.14s,
+    filter 0.18s;
+}
+.step:hover {
+  filter: brightness(1.4);
+}
+[data-motion='on'][data-edition='palco'] .step:hover {
+  transform: scale(1.07);
+}
+[data-motion='on'][data-edition='palco'] .step:active {
+  transform: scale(0.93);
+}
+[data-edition='fita'] body {
+  --ink: #203a3d;
+  --pink: #d74924;
+  --violet: #168580;
+  --lime: #e8b34f;
+  --orange: #ca6fa2;
+  --line: #a79b82;
+  --muted: #425353;
+  background: linear-gradient(112deg, #f8efdf, #e2d4b9);
+  font-family: Consolas, monospace;
+}
+[data-edition='fita'] :is(.logo, footer a) {
+  color: inherit;
+}
+[data-edition='fita'] :is(.demo, .eyebrow) {
+  color: #963018;
+}
+[data-edition='fita'] :is(h1, .logo) {
+  font-family: Impact, 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+[data-edition='fita'] h1 {
+  font-size: clamp(38px, 7vw, 96px);
+}
+[data-edition='fita'] .instrument {
+  border: 2px solid #fdf8e6;
+  background: #f1e6cf;
+  box-shadow:
+    0 8px #c7bda6,
+    0 12px #706552,
+    0 26px 34px #69532c55;
+}
+[data-edition='fita'] .display {
+  background: #173032;
+  box-shadow: inset 0 5px 10px #041917;
+  border: none;
+}
+[data-edition='fita'] .display svg.playing {
+  stroke: #9fedd0;
+}
+[data-edition='fita'] .display span {
+  color: #f1e6cf;
+}
+[data-edition='fita'] .display rect {
+  fill: #e8b34f55;
+}
+[data-motion='on'][data-edition='fita'] .display rect {
+  transition: x 100ms;
+}
+[data-edition='fita'] .play {
+  color: white;
+  box-shadow: 0 5px #882c18;
+  background: #bd381a;
+}
+[data-edition='fita'] .tempo {
+  background: #203a3d;
+  color: #f1e6cf;
+}
+[data-edition='fita'] .step {
+  background: #dfd4bd;
+  border: 1px solid #c7bda6;
+  box-shadow:
+    0 4px #998d78,
+    inset 0 3px #ffffff73;
+  border-radius: 7px;
+}
+[data-edition='fita'] .step.on {
+  background: var(--pink);
+  border-color: #203a3d42;
+  box-shadow:
+    0 4px #605549,
+    inset 0 3px #ffffff57;
+}
+[data-edition='fita'] .step.current {
+  outline: 3px solid #203a3d;
+  outline-offset: 1px;
+}
+[data-edition='fita'] .step.on:after {
+  background: #203a3d;
+}
+[data-edition='fita'] :is(.step:focus-visible, main :focus-visible) {
+  outline: 3px solid #9c3210;
+}
+[data-edition='fita'] .instrument-icon {
+  border-color: #203a3d38;
+}
+[data-edition='fita'] .controls {
+  border-color: var(--line);
+}
+[data-edition='fita'] .controls :is(button, select) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fffbee;
+}
+[data-edition='fita'] .hint {
+  margin-top: 37px;
+}
+[data-edition='fita'] .step:hover {
+  filter: brightness(1.09);
+}
+[data-motion='on'][data-edition='fita'] .step:active {
+  transform: translateY(4px);
+  box-shadow: inset 0 3px 8px #39291244;
+}
+[data-edition='clube'] body {
+  --lime: #cfff50;
+  --pink: #f78bbb;
+  --violet: #8e86fa;
+  --muted: #dbceff;
+  background: radial-gradient(ellipse at 88% 26%, #43228b, transparent 62%), #160d31;
+  font-family: Bahnschrift, Arial, sans-serif;
+}
+[data-edition='clube'] h1 {
+  color: var(--lime);
+  text-transform: uppercase;
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-style: italic;
+  font-size: clamp(29px, 6.5vw, 78px);
+}
+[data-edition='clube'] .instrument {
+  background: #1b1038;
+  border: 2px solid #6c57c0;
+  border-radius: 30px;
+}
+[data-edition='clube'] .tempo,
+[data-edition='clube'] .display {
+  background: #160d31;
+  border-color: #6c57c0;
+}
+[data-edition='clube'] .grid {
+  grid-template-columns: 26px repeat(4, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 14px);
+}
+[data-edition='clube'] :is(.row, .grid-labels) {
+  grid-template-columns: 100%;
+  grid-template-rows: 34px repeat(8, minmax(44px, 5vh));
+  gap: 6px;
+}
+[data-edition='clube'] .grid-labels span:first-child {
+  display: block;
+}
+[data-edition='clube'] .row strong {
+  justify-content: center;
+  gap: 6px;
+}
+[data-edition='clube'] .instrument-icon {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 0;
+}
+[data-edition='clube'] .step {
+  height: 100%;
+  border-radius: 50px;
+  border-color: transparent;
+}
+[data-edition='clube'] .step:not(.on) {
+  background: #392665;
+}
+[data-edition='clube'] .step.on:after {
+  border-radius: 12px;
+  width: 25%;
+  height: 5px;
+}
+[data-edition='clube'] .step.current {
+  box-shadow:
+    inset 0 0 0 3px white,
+    0 0 17px #ac94ff;
+}
+[data-motion='on'][data-edition='clube'] .step.current.on {
+  animation: pulse-pad 0.16s ease-out;
+}
+@keyframes pulse-pad {
+  from {
+    transform: scale(0.88);
+    filter: brightness(1.7);
+  }
+}
+[data-edition='clube'] .play {
+  background: var(--lime);
+  border-radius: 50px;
+  box-shadow: none;
+}
+[data-edition='clube'] .controls :is(button, select) {
+  border-color: #9588ff;
+  background: #362667;
+}
+:is([data-edition='clube'], [data-edition='fita']) .play:hover {
+  filter: brightness(1.12);
+}
+@media (min-width: 960px) {
+  :is([data-edition='clube'], [data-edition='fita']) .instrument {
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  :is([data-edition='clube'], [data-edition='fita']) .instrument-head {
+    display: grid;
+    grid-template-columns: 100%;
+    margin: 0;
+    align-self: end;
+  }
+  :is([data-edition='clube'], [data-edition='fita']) .controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-self: start;
+    margin: 0;
+  }
+  :is([data-edition='clube'], [data-edition='fita']) .controls label {
+    grid-column: 1/-1;
+  }
+  :is([data-edition='clube'], [data-edition='fita']) .grid {
+    grid-area: 1/2/3/3;
+  }
+  [data-edition='fita'] :is(.row, .grid-labels) {
+    grid-template-columns: 125px repeat(8, 1fr);
+    gap: 9px;
+  }
+  [data-edition='fita'] .grid {
+    gap: 16px;
+  }
+  [data-edition='fita'] .step {
+    height: 70px;
+  }
+  [data-edition='clube'] .instrument {
+    grid-template-columns: 1fr 30%;
+  }
+  [data-edition='clube'] .grid {
+    grid-column: 1;
+  }
+  [data-edition='clube'] .display {
+    flex-direction: column-reverse;
+    padding: 25px;
+  }
+  [data-edition='clube'] .display span {
+    font-size: 25px;
+  }
+}
+@media (max-width: 600px) {
+  [data-edition='clube'] h1 {
+    font-size: clamp(29px, 8.2vw, 48px);
+  }
+  [data-edition='clube'] .instrument-icon {
+    display: none;
+  }
+  [data-edition='clube'] .row strong {
+    font-size: clamp(13px, 3.7vw, 17px);
+  }
+  [data-edition='clube'] .grid {
+    grid-template-columns: 16px repeat(4, minmax(0, 1fr));
+  }
+  [data-edition='fita'] .grid {
+    gap: 20px;
+  }
+}

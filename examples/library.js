@@ -85,7 +85,7 @@ const group = (attribute, apply) => {
 };
 group('device', (device) => {
   const mobile = device === 'mobile';
-  for (const grid of document.querySelectorAll('#projects,.variants')) {
+  for (const grid of document.querySelectorAll('.variants')) {
     grid.classList.toggle('mobile', mobile);
     change(grid);
   }

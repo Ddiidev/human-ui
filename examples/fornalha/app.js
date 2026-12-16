@@ -4,6 +4,9 @@ const get = (id) => document.getElementById(id);
 let qty = 1;
 function refresh() {
   const size = form.elements.size.value;
+  if (document.documentElement.dataset.motion === 'on') {
+    get('price').animate([{ scale: '1.1' }, { scale: '1' }], { duration: 240 });
+  }
   get('qty').value = qty;
   get('minus').disabled = qty === 1;
   get('plus').disabled = qty === 9;
@@ -43,7 +46,7 @@ get('confirm').onclick = () => {
     get('done').focus();
     reset();
   };
-  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  if (document.startViewTransition && document.documentElement.dataset.motion === 'on')
     document.startViewTransition(update);
   else update();
 };

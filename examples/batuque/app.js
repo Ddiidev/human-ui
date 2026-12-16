@@ -78,6 +78,7 @@ instruments.forEach((name) => {
       ];
       if (!offset) return;
       event.preventDefault();
+      if (document.documentElement.dataset.edition === 'clube') offset.reverse();
       const targetRow = rows[instruments[instruments.indexOf(name) + offset[1]]];
       targetRow?.children[i + offset[0]]?.focus();
     };

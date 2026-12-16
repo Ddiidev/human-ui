@@ -1,0 +1,315 @@
+main {
+  min-height: calc(100svh - 194px);
+}
+header {
+  padding-block: 1rem;
+}
+:root {
+  --display: 'Arial Black';
+}
+html[data-edition='brasa'] {
+  --display: Georgia;
+  --paper: #201412;
+  --ink: #fff0d4;
+  --red: #ff8646;
+  --yellow: #552b20;
+  --entrance: float-in;
+}
+[data-edition='brasa'] body {
+  background: radial-gradient(ellipse at 75% 52%, #5a2417, transparent 51%), var(--paper);
+}
+[data-edition='brasa'] body:before,
+[data-edition='brasa'] body:after {
+  display: none;
+}
+[data-edition='brasa'] .brand {
+  color: var(--ink);
+}
+[data-edition='brasa'] main {
+  grid-template-columns: 46% 54%;
+  padding-block: 24px;
+}
+[data-edition='brasa'] section {
+  grid-column: 1;
+  grid-row: 1;
+}
+[data-edition='brasa'] h1,
+[data-edition='brasa'] #review-title {
+  font:
+    bold italic clamp(48px, 6.25vw, 102px)/1 Georgia,
+    serif;
+}
+[data-edition='brasa'] #review-title {
+  font-size: 38px;
+}
+[data-edition='brasa'] figure {
+  grid-column: 2;
+  padding: 10%;
+  isolation: isolate;
+}
+[data-edition='brasa'] figure:before {
+  content: '';
+  position: absolute;
+  width: 82%;
+  aspect-ratio: 1;
+  z-index: -1;
+  border-radius: 50%;
+  background: #dc5323;
+  outline: 2px solid #ff9b5355;
+  outline-offset: 18px;
+  box-shadow: 0 0 65px #ec4f2599;
+}
+[data-edition='brasa'] figure img {
+  filter: drop-shadow(0 20px 23px #230200cb);
+}
+[data-edition='brasa'] figcaption {
+  background: #201412;
+  color: #ffad6d;
+  transform: rotate(9deg);
+  font-family: Georgia, serif;
+  bottom: 10%;
+  right: 12%;
+  border-width: 3px;
+}
+[data-edition='brasa'] :is(label span, .counter, #edit) {
+  background: #432821;
+  border-radius: 12px;
+}
+[data-edition='brasa'] input:checked + span {
+  border-color: var(--red);
+  box-shadow: none;
+  color: #ffc492;
+}
+[data-edition='brasa'] .cta {
+  color: #251514;
+  background: #ff8646;
+  border-radius: 40px;
+}
+[data-edition='brasa'] .cta:hover {
+  background: #ffb375;
+}
+[data-edition='brasa'] #price {
+  border-color: #31140e88;
+}
+[data-edition='brasa'] .counter button:hover {
+  background: #713926;
+}
+[data-edition='brasa'] .foot {
+  color: #ecc6a9;
+}
+[data-edition='brasa'] :is(:focus-visible, input:focus-visible + span) {
+  outline-color: #ffd98e;
+}
+html[data-edition='festa'] {
+  --display: Impact;
+  --paper: #f8c8d2;
+  --ink: #113e35;
+  --red: #113e35;
+  --yellow: #fff4c9;
+  --entrance: pop-in;
+}
+[data-edition='festa'] body {
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+}
+[data-edition='festa'] body:before {
+  background: repeating-linear-gradient(90deg, #e5373310 0 26px, transparent 26px 54px);
+  inset: 0;
+}
+[data-edition='festa'] body:after {
+  background: repeating-conic-gradient(var(--ink) 0 25%, #fff4c9 0 50%) 0 0/40px 40px;
+  width: 100%;
+  height: 20px;
+}
+[data-edition='festa'] .brand {
+  font:
+    400 42px/1 Impact,
+    sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+[data-edition='festa'] h1 {
+  font:
+    400 clamp(62px, 5.9vw, 108px)/0.98 Impact,
+    'Arial Narrow',
+    sans-serif;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+[data-edition='festa'] h2 {
+  font:
+    bold 34px/1 'Trebuchet MS',
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+[data-edition='festa'] figcaption {
+  background: #b42522;
+  color: #fff4c9;
+  box-shadow: none;
+  bottom: auto;
+  top: 0;
+  right: 6%;
+  transform: rotate(10deg);
+}
+[data-edition='festa'] form {
+  background: #fff4c9;
+  border: 3px solid;
+  border-radius: 26px;
+  box-shadow: 6px 7px #113e35;
+  padding: 24px;
+  min-width: 0;
+}
+[data-edition='festa'] fieldset {
+  margin-top: 0;
+}
+[data-edition='festa'] :is(label span, .counter, #edit) {
+  background: #fffdf1;
+}
+[data-edition='festa'] .cta {
+  background: #113e35;
+}
+[data-edition='festa'] .cta:hover {
+  background: #16594c;
+}
+[data-edition='festa'] input:checked + span {
+  background: #ffc4c1;
+}
+[data-edition='festa'] .foot {
+  color: #113e35;
+}
+[data-edition='festa'] dialog {
+  background: #fff4c9;
+}
+@media (min-width: 1100px) {
+  [data-edition='festa'] main {
+    grid-template-columns: 26% 40% 30%;
+    gap: 0 2%;
+    grid-template-rows: 1fr auto auto 1fr;
+    min-height: calc(100svh - 160px);
+    padding: 32px 4% 60px;
+  }
+  [data-edition='festa'] .order {
+    display: contents;
+  }
+  [data-edition='festa'] .hot {
+    grid-area: 1/1;
+    align-self: end;
+  }
+  [data-edition='festa'] h1 {
+    grid-area: 2/1;
+  }
+  [data-edition='festa'] .order > p:not(.foot) {
+    grid-area: 3/1;
+  }
+  [data-edition='festa'] .foot {
+    grid-area: 4/1;
+    align-self: start;
+  }
+  [data-edition='festa'] figure {
+    grid-area: 1/2/5/3;
+    padding: 0;
+  }
+  [data-edition='festa'] form {
+    grid-area: 1/3/5/4;
+    padding: clamp(14px, 1.5vw, 30px);
+  }
+  [data-edition='festa'] label span {
+    font-size: 1.1rem;
+  }
+  [data-edition='festa'] label small {
+    font-size: 0.92rem;
+  }
+  [data-edition='festa'] .line {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  [data-edition='festa'] .counter {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 1099px) {
+  [data-edition='festa'] h1 {
+    font-size: clamp(44px, 6.6vw, 70px);
+  }
+  [data-edition='festa'] form {
+    padding: 16px;
+  }
+}
+@media (max-width: 830px) {
+  [data-edition='brasa'] :is(figure, header),
+  [data-edition='festa'] :is(figure, header) {
+    background: none;
+  }
+  [data-edition='brasa'] main {
+    padding-top: 0;
+  }
+  [data-edition='brasa'] h1 {
+    font-size: clamp(36px, 9.7vw, 58px);
+  }
+  [data-edition='brasa'] figure {
+    padding: 18px 0;
+  }
+  [data-edition='brasa'] figure:before {
+    width: min(66%, 338px);
+    outline-offset: 9px;
+  }
+  [data-edition='brasa'] figcaption {
+    right: 5%;
+    bottom: 4%;
+  }
+  [data-edition='festa'] figure {
+    padding: 12px 0 0;
+  }
+  [data-edition='festa'] .brand {
+    font-size: 32px;
+  }
+  [data-edition='festa'] h1 {
+    font-size: 11.4vw;
+  }
+  [data-edition='festa'] .foot {
+    margin: 24px 0;
+  }
+  [data-edition='festa'] form {
+    padding: 14px;
+  }
+  [data-edition='festa'] fieldset {
+    gap: 5px;
+  }
+  [data-edition='festa'] label span {
+    font-size: 16px;
+  }
+  [data-edition='festa'] label small {
+    font-size: 14px;
+  }
+}
+[data-motion='on'][data-edition='casa'] figure {
+  animation: open-out 0.55s ease-out;
+}
+[data-motion='on'][data-edition='brasa'] figure:before {
+  animation: open-out 0.85s ease-out;
+}
+[data-motion='on'][data-edition='brasa'] .order {
+  animation: float-in 0.58s ease-out;
+}
+[data-motion='on'][data-edition='festa'] figcaption {
+  animation: pop-in 0.62s ease-out;
+}
+[data-motion='on'][data-edition='festa'] form {
+  animation: slide-in 0.48s ease-out;
+}
+[data-motion='on'] label span {
+  transition:
+    translate 0.22s ease-out,
+    background 0.2s;
+}
+[data-motion='on'][data-edition='festa'] label:is(:hover, :focus-within) span {
+  translate: 0 -5px;
+}
+[data-motion='on'] .cta {
+  transition:
+    background 0.2s,
+    box-shadow 0.24s;
+}
+[data-motion='on'][data-edition='brasa'] .cta:hover {
+  box-shadow: 0 4px 25px #ff7b4044;
+}

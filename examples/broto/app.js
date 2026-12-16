@@ -75,6 +75,7 @@ function grade(v) {
   return v < plant.goal[0] ? 'Abaixo' : v > plant.goal[1] ? 'Acima' : 'Ideal';
 }
 const time = (n) => n + 6 + 'h';
+let plotWidth, plotHeight;
 function draw() {
   const { series, goal } = plant;
   const n = Number($('hour').value),
@@ -83,11 +84,14 @@ function draw() {
   $('at').textContent = 'Hoje, ' + time(n);
   $('hour').setAttribute('aria-valuetext', time(n) + ', ' + v + '%, ' + grade(v));
   const svg = $('plot');
+  const signal = document.documentElement.dataset.edition === 'sinal';
   const w = svg.clientWidth,
     h = svg.clientHeight;
   if (!w || !h) return;
+  plotWidth = w;
+  plotHeight = h;
   const small = w < 400,
-    left = small ? 36 : 48,
+    left = (small ? 36 : 48) + (signal ? 14 : 0),
     right = w - 18,
     bottom = h - 42;
   const x = (i) => left + ((right - left) * i) / 12,
@@ -118,7 +122,7 @@ function draw() {
     '" fill="#65dcb2" opacity=".22" rx="6"/>';
   for (let value = 0; value <= 80; value += 20) {
     content +=
-      label(left - 12, y(value) + 5, value, 'end') +
+      label(left - 12 - (signal ? 14 : 0), y(value) + 5, value, 'end') +
       '<path d="M' +
       left +
       ' ' +
@@ -147,8 +151,7 @@ function draw() {
       ' ' +
       y(value);
   });
-  svg.innerHTML =
-    content +
+  const curve =
     '<path d="' +
     line +
     'V' +
@@ -157,7 +160,30 @@ function draw() {
     left +
     'Z" fill="url(#fill)"/><path d="' +
     line +
-    '" stroke="#e2fb78" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M' +
+    '" stroke="#e2fb78" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>';
+  const width = Math.min(32, (right - left) / 18);
+  const bars = signal
+    ? series
+        .map(
+          (value, i) =>
+            '<rect class="bar" x="' +
+            (x(i) - width / 2) +
+            '" y="' +
+            y(value) +
+            '" width="' +
+            width +
+            '" height="' +
+            (bottom - y(value)) +
+            '" rx="5" fill="' +
+            (i === n ? '#fff5a1' : '#65e3ee') +
+            '"/>',
+        )
+        .join('')
+    : '';
+  svg.innerHTML =
+    content +
+    (signal ? bars : curve) +
+    '<path d="M' +
     x(n) +
     ' 8V' +
     bottom +
@@ -167,7 +193,7 @@ function draw() {
     y(v) +
     '" r="10" fill="#153d32" stroke="#fffbd4" stroke-width="5"/>';
   $('hour').style.left = left - 11 + 'px';
-  $('hour').style.width = right - left + 22 + 'px';
+  $('hour').style.width = 'calc(100% - ' + (w - right + left - 22) + 'px)';
 }
 function review() {
   $('review').setAttribute('aria-pressed', !!plant.reviewed);
@@ -193,7 +219,44 @@ function choose(index) {
   illustrate(index);
   draw();
   review();
+  animatePlant();
 }
+function animatePlant() {
+  const { motion, edition } = document.documentElement.dataset;
+  if (motion !== 'on') return;
+  const plant = document.querySelector('.plant');
+  if (edition === 'sinal') {
+    document.querySelectorAll('.bar').forEach((bar, i) =>
+      bar.animate([{ transform: 'scaleY(.1)' }, { transform: 'scaleY(1)' }], {
+        duration: 280,
+        delay: i * 21,
+        fill: 'backwards',
+        easing: 'ease-out',
+      }),
+    );
+  } else if (edition === 'flora') {
+    $('plot').animate([{ clipPath: 'inset(0 98% 0 0)' }, { clipPath: 'inset(0)' }], { duration: 550 });
+    plant.animate(
+      [
+        { translate: '30px 0', opacity: 0.2 },
+        { translate: '0 0', opacity: 1 },
+      ],
+      { duration: 440 },
+    );
+  } else {
+    $('foliage').animate(
+      [
+        { scale: '.74', rotate: '-6deg' },
+        { scale: '1', rotate: '0deg' },
+      ],
+      { duration: 480, easing: 'ease-out' },
+    );
+  }
+}
+document.addEventListener('directionchange', () => {
+  draw();
+  animatePlant();
+});
 buttons.forEach((button, i) => (button.onclick = () => choose(i)));
 $('hour').oninput = draw;
 $('review').onclick = () => {
@@ -201,4 +264,7 @@ $('review').onclick = () => {
   review();
 };
 choose(0);
-new ResizeObserver(draw).observe($('plot'));
+new ResizeObserver(() => {
+  const plot = $('plot');
+  if (plot.clientWidth !== plotWidth || plot.clientHeight !== plotHeight) draw();
+}).observe($('plot'));

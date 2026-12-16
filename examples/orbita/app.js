@@ -219,6 +219,20 @@ function update() {
   canvas.setAttribute('aria-label', world.name + ' · ' + world.type);
   offset = 0;
   draw();
+  const { edition, motion } = document.documentElement.dataset;
+  if (motion === 'on') {
+    const target = edition === 'cosmos' ? $('planet-name') : canvas;
+    const start =
+      edition === 'radar'
+        ? { scale: '.82', opacity: 0.3 }
+        : edition === 'atlas'
+          ? { translate: '32px 0', opacity: 0.6 }
+          : { translate: '0 14px', opacity: 0.5 };
+    target.animate([start, { translate: '0 0', opacity: 1, scale: '1' }], {
+      duration: 390,
+      easing: 'ease-out',
+    });
+  }
 }
 function animate(now) {
   if (now - last > 60) {
@@ -247,7 +261,7 @@ $('prev-planet').onclick = () => change(-1);
 $('next-planet').onclick = () => change(1);
 $('rotate-toggle').onclick = () => rotate(!rotating);
 document.addEventListener('keydown', (e) => {
-  if (e.target.matches('select,input') || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.target.closest('select,input,#directions,dialog') || e.ctrlKey || e.altKey || e.metaKey) return;
   if (e.key === 'ArrowLeft') change(-1);
   if (e.key === 'ArrowRight') change(1);
 });
@@ -255,4 +269,7 @@ motion.addEventListener('change', () => {
   if (motion.matches) rotate(false);
 });
 update();
-rotate(!motion.matches);
+rotate(document.documentElement.dataset.motion === 'on');
+document.addEventListener('effectschange', () => {
+  if (document.documentElement.dataset.motion === 'off') rotate(false);
+});

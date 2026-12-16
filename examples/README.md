@@ -14,6 +14,24 @@ All projects are original fictional exercises in Brazilian Portuguese. Use the [
 | [Cume](cume/index.html) | Open the [profile](cume/perfil.html), inspect elevation with the pointer or keyboard and return. | An invented route with interpolated heights. Unsuitable for wayfinding. |
 | [Batuque](batuque/index.html) | Edit an eight-step pattern, play it, vary tempo and restore a preset. | Local Web Audio synthesis. Playback starts on request. |
 
+## Compare the art directions
+
+Each project offers three compositions. Use **Guia visual** for the palette, type, layout and motion of the active version. On phones, use the information icon. Switch directions while editing to compare the same selection. Copy the address to share a direction. Editing state stays on the current page.
+
+| Project | Direction 1 | Direction 2 | Direction 3 |
+| --- | --- | --- | --- |
+| [Dobra](index.html#direcoes) | Cartaz | Revista | Luz |
+| [Órbita](index.html#orbita) | Cosmos | Atlas | Radar |
+| [Fornalha](index.html#fornalha) | Casa | Brasa | Festa |
+| [Broto](index.html#broto) | Horta | Flora | Sinal |
+| [Trama](index.html#trama) | Oficina | Argila | Pixel |
+| [Cume](index.html#cume) | Serra | Postal | Campo |
+| [Batuque](index.html#batuque) | Palco | Fita | Clube |
+
+Use the pause control to stop decorative effects. The gallery respects reduced motion. Fonts come from the device, so the same direction can wrap differently across operating systems.
+
+## Before and after
+
 The [comparison gallery](index.html#laboratorio) covers cinema seating, cycling, boarding, laundry, podcast playback and delivery costs. Switch versions or compare both. The actions inside the studies are illustrative. Read [the critique](../references/generic-patterns.md) for the reasoning.
 
 The book photograph, pizza cutout and mountain landscape were generated for these fictional projects. The paper graphic, light field, plant, mosaic, planets and instrument graphics are drawn in code. Files under `previews/` are browser captures of the working demos. Use the live page to check layout, behavior, accessibility or motion.

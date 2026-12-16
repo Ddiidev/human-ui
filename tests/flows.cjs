@@ -21,10 +21,10 @@ async function fornalha(p, o) {
     assert.notEqual(await p.textContent('#price'), x);
     await p.click('label:has(input[value="72"])');
     await p.click('.cta');
-    await p.locator('dialog').waitFor({ state: 'visible' });
+    await p.locator('dialog:not(#art-guide)').waitFor({ state: 'visible' });
     assert.match(await p.textContent('#summary'), /35 cm · R\$ 144/);
     await p.click('#edit');
-    assert(await p.locator('dialog').isHidden());
+    assert(await p.locator('dialog:not(#art-guide)').isHidden());
     await p.click('.cta');
     await p.click('#confirm');
     await p.locator('#done').waitFor({ state: 'visible' });
@@ -165,12 +165,13 @@ async function collection(p, o) {
       const widths = await p.evaluate(() =>
         Promise.all(
           [...document.images].map(async (i) => {
+            i.loading = 'eager';
             await i.decode();
             return i.naturalWidth;
           }),
         ),
       );
-      assert.deepEqual(widths, Array(9).fill(mode === 'mobile' ? 390 : 1280));
+      assert.deepEqual(widths, Array(21).fill(mode === 'mobile' ? 390 : 1280));
       await fit(p);
     }
     for (const mode of ['before', 'after']) {
@@ -230,6 +231,17 @@ async function dobra(p, o) {
 }
 async function motion(p, o) {
   await p.emulateMedia({ reducedMotion: 'no-preference' });
+  await open(p, o, 'broto/index.html#sinal', 1280);
+  assert.equal(await p.locator('#plot .bar').count(), 13);
+  await p.click('#art-info');
+  await p.click('#art-pause');
+  await p.keyboard.press('Escape');
+  await open(p, o, 'orbita/index.html#atlas', 1280);
+  assert.equal(await p.getAttribute('html', 'data-motion'), 'off');
+  assert.equal(await p.getAttribute('#rotate-toggle', 'aria-pressed'), 'false');
+  await p.click('#art-info');
+  await p.click('#art-pause');
+  await p.keyboard.press('Escape');
   await open(p, o, 'index.html', 1280);
   const turn = () => p.locator('.sky svg').evaluate((el) => getComputedStyle(el).transform);
   const start = await turn();
@@ -290,4 +302,86 @@ async function motion(p, o) {
     0,
   );
 }
-module.exports = { collection, comparisons, dobra, motion, fornalha, cume, batuque, trama, orbita, broto };
+async function editions(p, o) {
+  for (const [project, first, last] of [
+    ['orbita', 'cosmos', 'radar'],
+    ['fornalha', 'casa', 'festa'],
+    ['broto', 'horta', 'sinal'],
+    ['trama', 'oficina', 'pixel'],
+    ['cume', 'serra', 'campo'],
+    ['batuque', 'palco', 'clube'],
+  ]) {
+    await open(p, o, project + '/index.html#' + last, 1280);
+    assert.equal(await p.getAttribute('html', 'data-edition'), last);
+    const choices = p.locator('#directions [data-edition]');
+    assert.equal(await choices.count(), 3);
+    if (project === 'orbita') await p.click('#next-planet');
+    if (project === 'fornalha') await p.click('#plus');
+    if (project === 'broto') await p.locator('#hour').fill('4');
+    if (project === 'trama') await p.locator('.tile').first().press('Enter');
+    if (project === 'batuque') {
+      const pad = p.locator('.step').first();
+      await pad.press('Enter');
+      await pad.press('ArrowDown');
+      assert.equal(await p.getAttribute('.step:focus', 'data-step'), '1');
+      await p.keyboard.press('ArrowRight');
+      assert.equal(
+        await p.evaluate(() => document.activeElement.closest('.row').dataset.instrument),
+        'snare',
+      );
+    }
+    for (const control of await choices.all()) {
+      const id = await control.getAttribute('data-edition');
+      await control.click();
+      assert.equal(await p.getAttribute('html', 'data-edition'), id);
+      assert.equal(await control.getAttribute('aria-pressed'), 'true');
+      assert.equal(new URL(p.url()).hash, '#' + id);
+      for (const width of [1280, 854, 390, 320]) {
+        await p.setViewportSize({ width, height: 844 });
+        // Let responsive charts redraw before measuring the new viewport.
+        await p.evaluate(
+          () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+        );
+        assert(
+          await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+          project + ' ' + id + ' at ' + width,
+        );
+      }
+      await p.click('#art-info');
+      assert.equal(await p.textContent('#art-title'), await control.textContent());
+      assert.equal(await p.locator('#art-palette span').count(), 4);
+      assert(await p.locator('#art-pause').isDisabled());
+      assert(await p.locator('#art-guide').evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+      await p.keyboard.press('Escape');
+      if (project === 'orbita') assert.equal(await p.textContent('#planet-name'), 'Nácar');
+      if (project === 'fornalha') assert.equal(await p.textContent('#qty'), '2');
+      if (project === 'broto') assert.equal(await p.inputValue('#hour'), '4');
+      if (project === 'trama')
+        assert.match(await p.locator('.tile').first().getAttribute('aria-label'), /rotação 90/i);
+      if (project === 'batuque') assert.equal(await p.inputValue('#preset'), 'custom');
+      if (project === 'cume') {
+        await p.click('a[href^="perfil.html"]');
+        assert.equal(await p.getAttribute('html', 'data-edition'), id);
+        await p.locator('#km').fill('20');
+        await fit(p);
+        await p.click('a[href^="index.html"]');
+        assert.equal(await p.getAttribute('html', 'data-edition'), id);
+      }
+    }
+    await p.click('#style-' + first);
+    assert.equal(await p.getAttribute('html', 'data-edition'), first);
+  }
+}
+module.exports = {
+  collection,
+  editions,
+  comparisons,
+  dobra,
+  motion,
+  fornalha,
+  cume,
+  batuque,
+  trama,
+  orbita,
+  broto,
+};
