@@ -1,0 +1,392 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    17px/1.4 'Segoe UI',
+    system-ui,
+    sans-serif;
+  color: #123e30;
+  background: #f7f6ec;
+}
+body {
+  width: min(92%, 1210px);
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+header,
+.switcher,
+.actions,
+.top,
+.values {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+header {
+  position: relative;
+  padding: 24px 0;
+  font-weight: 650;
+}
+a,
+button,
+.actions > span,
+.logo {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  min-height: 48px;
+}
+a:hover,
+summary:hover {
+  text-decoration: underline;
+}
+.logo {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 6px;
+}
+.mobile-note {
+  display: none;
+}
+.demo {
+  font-size: 0.93rem;
+}
+h1,
+h2 {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(2.2rem, 4.3vw, 3.5rem);
+}
+.switcher {
+  margin: 28px 0;
+}
+[role='group'] {
+  display: flex;
+  gap: 3px;
+  background: #e8ebdd;
+  border-radius: 40px;
+  padding: 5px;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 32px;
+  font-weight: 700;
+  min-height: 48px;
+  padding: 0 23px;
+  color: inherit;
+  justify-content: center;
+}
+button:hover {
+  background: #fff9;
+}
+button[aria-pressed='true'] {
+  background: #124631;
+  color: white;
+}
+:focus-visible {
+  outline: 4px solid #be3a08;
+  outline-offset: 4px;
+}
+.history :focus-visible {
+  outline-color: #fff7c1;
+}
+.monitor {
+  display: grid;
+  grid-template-columns: 37% 1fr;
+  gap: 20px;
+}
+.specimen,
+.history {
+  padding: clamp(24px, 3.2vw, 50px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  border-radius: 36px;
+}
+.specimen {
+  color: #203a23;
+  text-align: center;
+  align-items: center;
+  font-weight: 600;
+}
+.specimen h2 {
+  font:
+    bold clamp(2rem, 3.5vw, 3rem)/1.16 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+}
+.plant {
+  width: 100%;
+  max-height: 330px;
+  overflow: visible;
+  margin: 14px auto;
+}
+.care strong,
+.care span {
+  display: block;
+}
+.care strong {
+  font-size: 1.24rem;
+  letter-spacing: -0.02em;
+}
+.care span {
+  margin-top: 4px;
+}
+.history {
+  background: #103e34;
+  color: #fffee9;
+  gap: 16px;
+}
+.history h2 {
+  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+#at {
+  color: #d2e9db;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.values {
+  flex-wrap: wrap;
+}
+#reading {
+  font-size: clamp(3.4rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #e2fb78;
+  letter-spacing: -0.06em;
+}
+#goal {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+}
+#goal:before {
+  content: '';
+  width: 17px;
+  height: 17px;
+  background: #235f50;
+  border-radius: 5px;
+  border: 2px solid #85d5ae;
+}
+.chart {
+  position: relative;
+  height: clamp(250px, 22vw, 312px);
+}
+#plot {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#hour {
+  appearance: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  background: transparent;
+}
+#hour::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  background: transparent;
+}
+#hour::-moz-range-thumb {
+  width: 22px;
+  background: transparent;
+  border: none;
+}
+.actions {
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.actions > span {
+  color: #d5e3d8;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+#review {
+  background: #e2fb78;
+  color: #173c21;
+  min-height: 54px;
+}
+#review:hover {
+  background: #faffc4;
+}
+#review[aria-pressed='true'] {
+  color: #fff;
+  background: #356a5c;
+}
+details {
+  padding: 12px 0;
+}
+summary {
+  font-weight: 700;
+  padding: 16px 4px;
+  cursor: pointer;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+td,
+th {
+  padding: 12px 4px;
+  border-bottom: 1px solid #113f3330;
+}
+@media (max-width: 980px) {
+  .monitor {
+    grid-template-columns: 35% 1fr;
+    gap: 12px;
+  }
+  .actions {
+    flex-direction: column;
+  }
+  .plant {
+    max-height: 260px;
+  }
+  .specimen {
+    justify-content: center;
+    gap: 14px;
+  }
+}
+@media (max-width: 800px) {
+  body {
+    width: min(93%, 590px);
+  }
+  header {
+    padding: 12px 0;
+  }
+  .logo {
+    font-size: 1.8rem;
+    position: static;
+    transform: none;
+    order: -1;
+  }
+  .demo {
+    display: none;
+  }
+  .mobile-note {
+    display: block;
+    font-size: 15px;
+    margin: 0;
+  }
+  .switcher {
+    display: block;
+    margin: 12px 0 18px;
+  }
+  h1 {
+    margin: 0 0 16px;
+  }
+  [role='group'] button {
+    flex: 1;
+    padding: 0 8px;
+    font-size: 16px;
+  }
+  .monitor {
+    display: flex;
+    flex-direction: column;
+  }
+  .history,
+  .specimen {
+    padding: 22px;
+    border-radius: 26px;
+  }
+  .specimen {
+    display: grid;
+    grid-template-columns: 1fr 34%;
+    gap: 8px;
+    text-align: left;
+    justify-content: initial;
+  }
+  #bed {
+    font-size: 15px;
+  }
+  .plant {
+    grid-area: 1/2/3/3;
+    margin: 0;
+    transform: scale(1.12);
+  }
+  .specimen h2 {
+    font-size: clamp(1.65rem, 7vw, 2rem);
+  }
+  .care strong,
+  .care span {
+    font-size: 16px;
+  }
+  #note {
+    display: none;
+  }
+  .history h2 {
+    font-size: 1.27rem;
+  }
+  #at,
+  #goal {
+    font-size: 15px;
+  }
+  #reading {
+    font-size: 3.25rem;
+  }
+  .values,
+  .top {
+    gap: 6px;
+  }
+  .chart {
+    height: 225px;
+  }
+  .actions {
+    margin-top: 0;
+    gap: 12px;
+  }
+  #review {
+    width: 100%;
+  }
+}
+@media (max-width: 365px) {
+  .specimen,
+  .history {
+    padding: 17px;
+  }
+  [role='group'] button {
+    font-size: 15px;
+    padding: 0 4px;
+  }
+  .care strong {
+    font-size: 15px;
+  }
+  .history h2 {
+    font-size: 1.12rem;
+  }
+  #reading {
+    font-size: 2.75rem;
+  }
+  #goal {
+    font-size: 14px;
+    gap: 5px;
+  }
+}

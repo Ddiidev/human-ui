@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Batuque — sequenciador</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Pular para o sequenciador</a>
+    <header>
+      <a class="logo" href="../index.html" aria-label="Batuque, voltar aos exemplos"
+        ><svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" />
+          <path d="M8 18c5-8 11-8 16 0M10 12c4 4 8 4 12 0" /></svg
+        ><span>batuque</span></a
+      ><span class="demo">Estúdio local</span>
+    </header>
+    <main id="main">
+      <section class="topline">
+        <div>
+          <p class="eyebrow">Sala de ensaio</p>
+          <h1>Sequenciador</h1>
+        </div>
+        <div class="tempo">
+          <label for="bpm">BPM</label><output id="bpm-value" for="bpm">104</output
+          ><input id="bpm" type="range" min="60" max="180" value="104" />
+        </div>
+      </section>
+      <section class="instrument" aria-label="Instrumento Batuque">
+        <div class="instrument-head">
+          <div class="display">
+            <svg
+              id="rhythm-display"
+              viewBox="0 0 360 54"
+              preserveAspectRatio="none"
+              aria-label="Visualização do ritmo"
+            >
+              <path
+                d="M0 31h18l8-15 10 29 10-20 9 6h20l9-13 10 26 11-15 15 8h20l9-21 11 28 10-13h27l8-10 11 23 12-18 12 8h18l10-22 10 28 12-14h30"
+              /></svg
+            ><span id="position">8 passos</span>
+          </div>
+          <button id="play-toggle" class="play" type="button" aria-pressed="false">
+            <span class="play-icon">▶</span><span>Reproduzir</span>
+          </button>
+        </div>
+        <div
+          class="grid"
+          role="group"
+          aria-label="Grade de passos. Use as setas para navegar e Enter para alternar o som."
+        >
+          <div class="grid-labels" aria-hidden="true">
+            <span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span
+            ><span>7</span><span>8</span>
+          </div>
+          <div class="row" data-instrument="kick">
+            <strong><i class="instrument-icon kick-icon"></i>Bumbo</strong>
+            <div class="steps"></div>
+          </div>
+          <div class="row" data-instrument="snare">
+            <strong><i class="instrument-icon snare-icon"></i>Caixa</strong>
+            <div class="steps"></div>
+          </div>
+          <div class="row" data-instrument="hat">
+            <strong><i class="instrument-icon hat-icon"></i>Chimbal</strong>
+            <div class="steps"></div>
+          </div>
+          <div class="row" data-instrument="clap">
+            <strong><i class="instrument-icon clap-icon"></i>Palma</strong>
+            <div class="steps"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <label
+            >Ritmo
+            <select id="preset">
+              <option value="custom" disabled>Personalizado</option>
+              <option value="baiao" selected>Baião aberto</option>
+              <option value="noite">Noite quebrada</option>
+              <option value="vazio">Grade vazia</option>
+            </select></label
+          ><button id="clear" type="button">Limpar</button
+          ><button id="undo" type="button" disabled>Desfazer</button>
+        </div>
+      </section>
+      <p class="hint">
+        Toque nos blocos para ligar ou silenciar cada instrumento. Use as setas para navegar e Enter para
+        editar.
+      </p>
+    </main>
+    <footer><span>4 instrumentos · 8 passos</span><a href="../index.html">Voltar à coleção</a></footer>
+  </body>
+</html>

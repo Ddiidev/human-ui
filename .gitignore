@@ -1,0 +1,11 @@
+/TASK/
+node_modules/
+__pycache__/
+*.pyc
+*.zip
+.env
+.env.*
+.DS_Store
+Thumbs.db
+test-results/
+playwright-report/

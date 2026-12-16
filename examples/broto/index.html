@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Broto · Estufa 03</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../index.html"
+        ><svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 12H4m7-7-7 7 7 7" /></svg
+        >Coleção</a
+      >
+      <div class="logo">
+        <svg viewBox="0 0 44 42" width="44" height="42" fill="currentColor" aria-hidden="true">
+          <path
+            d="M22 42C8 42 0 33 0 17c13 0 21 6 22 18 1-12 9-18 22-18 0 16-8 25-22 25M23 26Q9 15 22 0q15 15 1 26"
+          /></svg
+        >broto
+      </div>
+      <span class="demo">Dados simulados</span>
+    </header>
+    <main>
+      <div class="switcher">
+        <h1>Estufa 03</h1>
+        <div role="group" aria-label="Escolher planta">
+          <button data-plant="0" aria-pressed="true">Manjericão</button
+          ><button data-plant="1" aria-pressed="false">Hortelã</button
+          ><button data-plant="2" aria-pressed="false">Alecrim</button>
+        </div>
+      </div>
+      <div class="monitor">
+        <section class="specimen" aria-labelledby="plant-name">
+          <div>
+            <span id="bed">Canteiro 01</span>
+            <h2 id="plant-name" aria-live="polite">Manjericão</h2>
+          </div>
+          <svg class="plant" viewBox="0 0 400 345" aria-hidden="true">
+            <defs>
+              <linearGradient id="clay">
+                <stop stop-color="#fc9c5d" />
+                <stop offset="0.6" stop-color="#eb5a29" />
+                <stop offset="1" stop-color="#b03319" />
+              </linearGradient>
+              <linearGradient id="leaf" x2=".8" y2="1">
+                <stop stop-color="#cadc49" />
+                <stop offset="1" stop-color="#489441" />
+              </linearGradient>
+              <linearGradient id="shade" x2=".9" y2=".4">
+                <stop stop-color="#318743" />
+                <stop offset="1" stop-color="#084739" />
+              </linearGradient>
+              <filter id="texture">
+                <feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" stitchTiles="stitch" />
+              </filter>
+              <clipPath id="pot"><path d="M119 218h162l-19 90Q200 335 138 308Z" /></clipPath>
+            </defs>
+            <circle cx="200" cy="168" r="148" fill="#fff2a1" />
+            <ellipse cx="207" cy="315" rx="111" ry="15" fill="#343c17" opacity=".17" />
+            <g clip-path="url(#pot)">
+              <path fill="url(#clay)" d="M110 215h178v120H110z" />
+              <path
+                d="M115 247Q196 272 284 247"
+                fill="none"
+                stroke="#ae371c"
+                opacity=".45"
+                stroke-width="12"
+              />
+              <path
+                d="M120 267Q200 292 280 267"
+                stroke="#ffe8b1"
+                stroke-width="15"
+                stroke-linecap="round"
+                stroke-dasharray="1 22"
+                fill="none"
+              />
+              <path filter="url(#texture)" opacity=".27" d="M100 210h200v130H100z" />
+            </g>
+            <path fill="url(#clay)" d="M106 210q94-32 188 0v26q-94 32-188 0Z" />
+            <ellipse cx="200" cy="210" rx="94" ry="17" fill="#fdad6c" />
+            <ellipse cx="200" cy="210" rx="84" ry="12" fill="#552916" />
+            <g id="foliage"></g>
+          </svg>
+          <div class="care"><strong id="status"></strong><span id="note"></span></div>
+        </section>
+        <section class="history" aria-labelledby="chart-title">
+          <div class="top">
+            <h2 id="chart-title">Umidade do solo</h2>
+            <span id="at"></span>
+          </div>
+          <div class="values"><strong id="reading"></strong><span id="goal"></span></div>
+          <div class="chart">
+            <svg
+              id="plot"
+              role="img"
+              aria-label="Histórico de umidade das 6 às 18 horas, com tabela abaixo"
+            ></svg>
+            <input id="hour" type="range" aria-label="Hora da leitura" min="0" max="12" value="12" />
+          </div>
+          <div class="actions">
+            <span
+              ><svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3.5 2" />
+              </svg>
+              <span>Arraste para ver a hora</span></span
+            >
+            <button id="review" aria-pressed="false">
+              <svg
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m4 12 5 5L20 6" /></svg
+              ><span>Marcar revisão</span>
+            </button>
+          </div>
+        </section>
+      </div>
+      <details>
+        <summary>Ver as 13 leituras</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Umidade</th>
+              <th>Faixa</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </details>
+      <p class="mobile-note">Dados simulados · Hoje, das 6h às 18h</p>
+    </main>
+  </body>
+</html>

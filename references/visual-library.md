@@ -1,0 +1,24 @@
+# Visual library
+
+Use these fictional projects to inspect a particular relationship after defining the user's task. Follow the [collection](../examples/index.html) to switch between desktop and phone. The images show initial states in a browser with reduced motion at 1280 × 900 and 390 × 844 CSS pixels, captured at 1×. Open the original file for visual scale and the HTML for behavior.
+
+| Decision | Captures and source | What to inspect | What to verify separately |
+| --- | --- | --- | --- |
+| Light, depth and navigation | Órbita · [desktop](../examples/previews/orbita.jpg) · [phone](../examples/previews/orbita-mobile.jpg) · [atlas](../examples/orbita/index.html) | The lit edge and ring occlusion describe the sphere. The text stays on a quiet field. Selection follows the image on small screens. | Change worlds and compare the illustration, name and values. Pause motion and test the keyboard with the selector focused. |
+| Material, scale and commitment | Fornalha · [desktop](../examples/previews/fornalha.jpg) · [phone](../examples/previews/fornalha-mobile.jpg) · [order](../examples/fornalha/index.html) | The photographed texture, large flavor name and substantial size controls serve the same choice. Quantity and price stay together as they wrap. | A generated food image cannot verify ingredients. Try returning from review and changing size. |
+| Geometry and direct manipulation | Trama · [desktop](../examples/previews/trama.jpg) · [phone](../examples/previews/trama-mobile.jpg) · [workshop](../examples/trama/index.html) | Square edges complete the repeating flower. Separate rounded controls choose color and shape. The tile is its own rotation target. | Rotate a tile, switch palette, undo and inspect the exported vector. Check keyboard focus. |
+| Chart hierarchy and responsive density | Broto · [desktop](../examples/previews/broto.jpg) · [phone](../examples/previews/broto-mobile.jpg) · [monitor](../examples/broto/index.html) | A compact plant portrait preserves identity above the phone chart. The highlighted range, selected hour and exact value survive a change of scale. | Change beds and compare the curve with the hourly table. The latest reading remains distinct from the selected hour. |
+| Typography, crop and page continuity | Cume · [desktop](../examples/previews/cume.jpg) · [phone](../examples/previews/cume-mobile.jpg) · [story](../examples/cume/index.html) | The serif name occupies the dark slope, leaving the hiker visible. Distance and duration have a separate, sturdy reading face. | Open the [profile](../examples/cume/perfil.html) and go back. Compare active and reduced motion. The fictional profile interpolates intermediate altitudes. |
+| Rhythm, repeated actions and feedback | Batuque · [desktop](../examples/previews/batuque.jpg) · [phone](../examples/previews/batuque-mobile.jpg) · [instrument](../examples/batuque/index.html) | Stable columns represent time. Labels move above their rows to keep all eight steps on screen. Filled pads and center marks identify active beats. | Toggle with the keyboard and check focus, playback, tempo and undo. The display represents the pattern, not a recording. |
+
+## One event, three directions
+
+All three versions of Dobra preserve the same location, date, schedule and primary action. Open **Guia visual** in the live page to inspect the color values and typography. Compare the title and artwork before scrolling, then watch the program enter. Browser captures use reduced motion. The demos use system fonts, so inspect fallback metrics on the intended device.
+
+| Live version | Screens | Color, type and composition | Motion |
+| --- | --- | --- | --- |
+| [Cartaz](../examples/dobra/index.html#cartaz) | [Desktop](../examples/previews/dobra-cartaz.jpg) · [Phone](../examples/previews/dobra-cartaz-mobile.jpg) | Vermilion ground, black Impact title, folded paper graphic and yellow seal. The title stays above the artwork on the phone. | The paper turns with scrolling. Schedule entries slide in. |
+| [Revista](../examples/dobra/index.html#revista) | [Desktop](../examples/previews/dobra-revista.jpg) · [Phone](../examples/previews/dobra-revista-mobile.jpg) | Ivory and wine, italic Georgia, large margins and a close crop of book bindings. The photograph moves below the lead on the phone. | The crop shifts inside a stable frame. The program reveals upward. |
+| [Luz](../examples/dobra/index.html#luz) | [Desktop](../examples/previews/dobra-luz.jpg) · [Phone](../examples/previews/dobra-luz-mobile.jpg) | A dark opening in a band of light centers Century Gothic, with a mint action and monospace time labels. | The light turns and expands as the program grows into view. |
+
+See [visual critique](visual-critique.md) for evaluation, [chart guidance](charts.md) for accurate encodings and [six before and after studies](generic-patterns.md) for exercises. A still cannot establish motion, keyboard behavior or usability outcomes.

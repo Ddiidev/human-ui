@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Órbita · Atlas de mundos fictícios</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg width="56" height="42" viewBox="0 0 56 42" aria-hidden="true">
+          <circle cx="28" cy="21" r="16" fill="currentColor" />
+          <ellipse
+            cx="28"
+            cy="21"
+            rx="28"
+            ry="7"
+            transform="rotate(-31 28 21)"
+            stroke="currentColor"
+            stroke-width="3"
+            fill="none"
+          /></svg
+        >Órbita
+      </div>
+      <span>Atlas de mundos fictícios</span
+      ><a href="../index.html"
+        ><svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 12H4m7-7-7 7 7 7" /></svg
+        >Coleção</a
+      >
+    </header>
+    <main>
+      <div class="stage">
+        <canvas
+          id="planet-canvas"
+          width="1200"
+          height="970"
+          role="img"
+          aria-label="Planeta ilustrado"
+        ></canvas>
+        <div class="controls">
+          <button id="prev-planet" aria-label="Planeta anterior">
+            <svg
+              width="25"
+              height="25"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 12H4m7-7-7 7 7 7" />
+            </svg>
+          </button>
+          <label
+            ><select id="planet-select" aria-label="Escolher planeta">
+              <option value="0">Vespera</option>
+              <option value="1">Nácar</option>
+              <option value="2">Thalassa</option></select
+            ><svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" /></svg
+          ></label>
+          <button id="next-planet" aria-label="Próximo planeta">
+            <svg
+              width="25"
+              height="25"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <section>
+        <div class="eyeline"><span id="planet-index"></span> Sistema Khepri</div>
+        <h1 id="planet-name" aria-live="polite">Vespera</h1>
+        <p id="planet-type"></p>
+        <p id="planet-note"></p>
+        <dl>
+          <div>
+            <dt>Distância da estrela</dt>
+            <dd id="planet-distance"></dd>
+          </div>
+          <div>
+            <dt>Diâmetro</dt>
+            <dd id="planet-diameter"></dd>
+          </div>
+          <div>
+            <dt>Temperatura</dt>
+            <dd id="planet-temp"></dd>
+          </div>
+          <div>
+            <dt>Sinal de rádio</dt>
+            <dd id="planet-signal"></dd>
+          </div>
+        </dl>
+        <button id="rotate-toggle" aria-pressed="false"></button>
+      </section>
+    </main>
+    <footer>Mundos fictícios · Ilustrações fora de escala</footer>
+  </body>
+</html>

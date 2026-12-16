@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Human UI · Coleção interativa</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="studies.css" />
+    <noscript
+      ><style>
+        .switch,
+        .topics {
+          display: none;
+        }
+      </style></noscript
+    >
+    <script defer src="library.js"></script>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <svg viewBox="-240 -240 480 480" fill="none" stroke="currentColor" stroke-width=".65">
+        <defs>
+          <g id="petal">
+            <ellipse cx="0" cy="-111" rx="17" ry="109" transform="rotate(0)" />
+            <ellipse cx="0" cy="-111" rx="21" ry="109" transform="rotate(1.5)" />
+            <ellipse cx="0" cy="-111" rx="25" ry="109" transform="rotate(3)" />
+            <ellipse cx="0" cy="-111" rx="29" ry="109" transform="rotate(4.5)" />
+            <ellipse cx="0" cy="-111" rx="33" ry="109" transform="rotate(6)" />
+            <ellipse cx="0" cy="-111" rx="37" ry="109" transform="rotate(7.5)" />
+            <ellipse cx="0" cy="-111" rx="41" ry="109" transform="rotate(9)" />
+            <ellipse cx="0" cy="-111" rx="45" ry="109" transform="rotate(10.5)" />
+            <ellipse cx="0" cy="-111" rx="49" ry="109" transform="rotate(12)" />
+            <ellipse cx="0" cy="-111" rx="53" ry="109" transform="rotate(13.5)" />
+            <ellipse cx="0" cy="-111" rx="57" ry="109" transform="rotate(15)" />
+          </g>
+        </defs>
+        <use href="#petal" transform="rotate(0)" />
+        <use href="#petal" transform="rotate(45)" />
+        <use href="#petal" transform="rotate(90)" />
+        <use href="#petal" transform="rotate(135)" />
+        <use href="#petal" transform="rotate(180)" />
+        <use href="#petal" transform="rotate(225)" />
+        <use href="#petal" transform="rotate(270)" />
+        <use href="#petal" transform="rotate(315)" />
+      </svg>
+    </div>
+    <header id="topo">
+      <div class="logo">
+        <svg
+          viewBox="0 0 50 50"
+          width="46"
+          height="46"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M25 5v40M5 25h40M11 11l28 28m0-28L11 39" /></svg
+        >Human UI
+      </div>
+      <button id="motion" hidden type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            class="pause"
+            d="M4 4Q4 2 6 2H8Q10 2 10 4V20Q10 22 8 22H6Q4 22 4 20ZM14 4Q14 2 16 2H18Q20 2 20 4V20Q20 22 18 22H16Q14 22 14 20Z"
+          />
+          <path class="play" d="M5 4Q5 1 8 3L21 11Q22 12 21 13L8 21Q5 23 5 20Z" />
+        </svg>
+        <span>Pausar efeitos</span>
+      </button>
+      <a href="#laboratorio"
+        >Antes e depois
+        <svg
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" /></svg
+      ></a>
+    </header>
+    <main>
+      <div class="head">
+        <h1>Coleção interativa<span>.</span></h1>
+        <div class="switch" role="group" aria-label="Formato das capturas">
+          <button data-device="desktop" aria-pressed="true">
+            <svg
+              width="23"
+              height="23"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <rect x="2" y="4" width="20" height="14" rx="3" />
+              <path d="M12 18v3M7 21h10" />
+            </svg>
+            Desktop</button
+          ><button data-device="mobile" aria-pressed="false">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <rect x="5" y="2" width="14" height="20" rx="3" />
+              <path d="M10 18h4" /></svg
+            >Celular
+          </button>
+        </div>
+      </div>
+      <section id="direcoes" aria-labelledby="art-label">
+        <div class="art-label">
+          <h2 id="art-label">Dobra</h2>
+          <p>Uma feira, três direções de arte</p>
+        </div>
+        <div class="variants">
+          <article style="--accent: #ff8b70">
+            <a class="card" href="dobra/index.html">
+              <div class="preview">
+                <img
+                  alt=""
+                  src="previews/dobra-cartaz.jpg"
+                  data-preview="dobra-cartaz"
+                  width="1280"
+                  height="900"
+                />
+              </div>
+              <div class="caption">
+                <h3>Cartaz</h3>
+                <span>Tipografia de rua</span
+                ><b
+                  ><svg
+                    width="25"
+                    height="25"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 18 18 6m-11 0h11v11" /></svg
+                ></b></div
+            ></a>
+          </article>
+          <article style="--accent: #eeb6ab">
+            <a class="card" href="dobra/index.html#revista">
+              <div class="preview">
+                <img
+                  alt=""
+                  src="previews/dobra-revista.jpg"
+                  data-preview="dobra-revista"
+                  width="1280"
+                  height="900"
+                />
+              </div>
+              <div class="caption">
+                <h3>Revista</h3>
+                <span>Papel e fotografia</span
+                ><b
+                  ><svg
+                    width="25"
+                    height="25"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 18 18 6m-11 0h11v11" /></svg
+                ></b></div
+            ></a>
+          </article>
+          <article style="--accent: #8af7e1">
+            <a class="card" href="dobra/index.html#luz">
+              <div class="preview">
+                <img alt="" src="previews/dobra-luz.jpg" data-preview="dobra-luz" width="1280" height="900" />
+              </div>
+              <div class="caption">
+                <h3>Luz</h3>
+                <span>Cor e profundidade</span
+                ><b
+                  ><svg
+                    width="25"
+                    height="25"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 18 18 6m-11 0h11v11" /></svg
+                ></b></div
+            ></a>
+          </article>
+        </div>
+      </section>
+      <h2 class="more">Projetos interativos</h2>
+      <div id="projects">
+        <article style="--accent: #ffb07c">
+          <a class="card" href="orbita/index.html"
+            ><div class="preview">
+              <img src="previews/orbita.jpg" width="1280" height="900" alt="" data-preview="orbita" />
+            </div>
+            <div class="caption">
+              <h2>Órbita</h2>
+              <span>Navegue entre três mundos fictícios.</span
+              ><b
+                ><svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 18 18 6m-11 0h11v11" /></svg
+              ></b></div
+          ></a>
+        </article>
+        <article style="--accent: #ffd02f">
+          <a class="card" href="fornalha/index.html"
+            ><div class="preview">
+              <img src="previews/fornalha.jpg" width="1280" height="900" alt="" data-preview="fornalha" />
+            </div>
+            <div class="caption">
+              <h2>Fornalha</h2>
+              <span>Escolha o tamanho e revise o pedido.</span
+              ><b
+                ><svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 18 18 6m-11 0h11v11" /></svg
+              ></b></div
+          ></a>
+        </article>
+        <article style="--accent: #ff8068">
+          <a class="card" href="trama/index.html"
+            ><div class="preview">
+              <img src="previews/trama.jpg" width="1280" height="900" alt="" data-preview="trama" />
+            </div>
+            <div class="caption">
+              <h2>Trama</h2>
+              <span>Gire os azulejos e baixe a estampa.</span
+              ><b
+                ><svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 18 18 6m-11 0h11v11" /></svg
+              ></b></div
+          ></a>
+        </article>
+        <article style="--accent: #badd74">
+          <a class="card" href="broto/index.html"
+            ><div class="preview">
+              <img src="previews/broto.jpg" width="1280" height="900" alt="" data-preview="broto" />
+            </div>
+            <div class="caption">
+              <h2>Broto</h2>
+              <span>Compare a umidade de três canteiros.</span
+              ><b
+                ><svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 18 18 6m-11 0h11v11" /></svg
+              ></b></div
+          ></a>
+        </article>
+        <article style="--accent: #d6ff57">
+          <a class="card" href="cume/index.html"
+            ><div class="preview">
+              <img src="previews/cume.jpg" width="1280" height="900" alt="" data-preview="cume" />
+            </div>
+            <div class="caption">
+              <h2>Cume</h2>
+              <span>Explore o relevo da Crista do Sol.</span
+              ><b
+                ><svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 18 18 6m-11 0h11v11" /></svg
+              ></b></div
+          ></a>
+          <a class="secondary" href="cume/perfil.html"
+            >Abrir o gráfico de elevação
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+          ></a>
+        </article>
+        <article style="--accent: #ef84c8">
+          <a class="card" href="batuque/index.html"
+            ><div class="preview">
+              <img src="previews/batuque.jpg" width="1280" height="900" alt="" data-preview="batuque" />
+            </div>
+            <div class="caption">
+              <h2>Batuque</h2>
+              <span>Monte uma batida em oito passos.</span
+              ><b
+                ><svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 18 18 6m-11 0h11v11" /></svg
+              ></b></div
+          ></a>
+        </article>
+      </div>
+      <section id="laboratorio" tabindex="-1" aria-labelledby="lab-title">
+        <div class="head">
+          <h2 id="lab-title">Antes e depois</h2>
+          <div class="switch" role="group" aria-label="Versão do exemplo">
+            <button data-version="before" aria-pressed="false">Antes</button
+            ><button data-version="after" aria-pressed="true">Depois</button
+            ><button data-version="both" aria-pressed="false">Comparar</button>
+          </div>
+        </div>
+        <div class="topics" role="group" aria-label="Exemplo para comparar">
+          <button type="button" data-case="cinema" aria-pressed="true">Cinema</button
+          ><button type="button" data-case="pedal" aria-pressed="false">Pedal</button
+          ><button type="button" data-case="embarque" aria-pressed="false">Embarque</button
+          ><button type="button" data-case="lavanderia" aria-pressed="false">Lavanderia</button
+          ><button type="button" data-case="podcast" aria-pressed="false">Podcast</button
+          ><button type="button" data-case="frete" aria-pressed="false">Frete</button>
+        </div>
+        <div id="sample" class="lab" data-mode="after">
+          <article class="study" data-topic="cinema">
+            <div class="original stage" role="group" aria-label="Antes">
+              <strong class="stamp">Antes</strong>
+              <div class="cinema">
+                <div class="film">Cine Lua <span>· Sala 2</span></div>
+                <h3>Noites de julho</h3>
+                <p>Hoje, 12 de julho · R$ 24 por pessoa</p>
+                <div class="seats"><strong>Assentos livres</strong><span>60 por sessão</span></div>
+                <div class="bars">
+                  <div>
+                    <span>16h</span><b><i style="width: 6.666666666666667%"></i></b><strong>4</strong>
+                  </div>
+                  <div>
+                    <span>18h</span><b><i style="width: 53.333333333333336%"></i></b><strong>32</strong>
+                  </div>
+                  <div>
+                    <span>20h</span><b><i style="width: 20%"></i></b><strong>12</strong>
+                  </div>
+                </div>
+                <span class="mock"
+                  >Continuar
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></span>
+              </div>
+            </div>
+            <div class="revision stage" role="group" aria-label="Depois">
+              <strong class="stamp">Depois</strong>
+              <div class="cinema">
+                <div class="film">Cine Lua <span>· Sala 2</span></div>
+                <h3>Noites de julho</h3>
+                <p>Hoje, 12 de julho · R$ 24 por pessoa</p>
+                <div class="seats"><strong>Assentos livres</strong><span>60 por sessão</span></div>
+                <div class="bars">
+                  <div>
+                    <span>16h</span><b><i style="width: 6.666666666666667%"></i></b><strong>4</strong>
+                  </div>
+                  <div>
+                    <span>18h</span><b><i style="width: 53.333333333333336%"></i></b><strong>32</strong>
+                  </div>
+                  <div>
+                    <span>20h</span><b><i style="width: 20%"></i></b><strong>12</strong>
+                  </div>
+                </div>
+                <span class="mock"
+                  >Ver lugares das 18h
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></span>
+              </div>
+            </div>
+            <div class="lesson">
+              <h3>Qual sessão ainda tem 20 lugares?</h3>
+              <p class="issue">
+                Horários, quantidades e preço têm o mesmo peso. As barras finas dificultam a comparação e
+                “Continuar” deixa o horário em aberto.
+              </p>
+              <p class="solution">
+                Só a das 18h. As barras usam a mesma escala, a quantidade aparece ao lado e o botão identifica
+                a sessão.
+              </p>
+            </div>
+          </article>
+          <article class="study" data-topic="pedal" hidden>
+            <div class="original stage" role="group" aria-label="Antes">
+              <strong class="stamp">Antes</strong>
+              <div class="draft">
+                <strong>Ciclismo · Semana</strong>
+                <p>Distância total <b>101 km</b></p>
+                <p>Segunda<b>14 km</b></p>
+                <p>Terça<b>24 km</b></p>
+                <p>Quarta<b>10 km</b></p>
+                <p>Quinta<b>32 km</b></p>
+                <p>Sexta<b>21 km</b></p>
+                <small>Meta diária de 20 km</small>
+              </div>
+            </div>
+            <div class="revision stage" role="group" aria-label="Depois">
+              <strong class="stamp">Depois</strong>
+              <div class="ride">
+                <div class="pair">
+                  <strong>Giro semanal</strong
+                  ><svg
+                    width="29"
+                    height="29"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M14 2 4 14h7l-1 8 10-12h-7Z" />
+                  </svg>
+                </div>
+                <h3>101 <span>km</span></h3>
+                <p>Meta diária de 20 km</p>
+                <div
+                  class="distance-chart"
+                  role="group"
+                  aria-label="Distância em quilômetros de segunda a sexta"
+                >
+                  <div class="distance" style="--km: 14"><b>14</b><i></i><span>Seg</span></div>
+                  <div class="distance" style="--km: 24"><b>24</b><i></i><span>Ter</span></div>
+                  <div class="distance" style="--km: 10"><b>10</b><i></i><span>Qua</span></div>
+                  <div class="distance" style="--km: 32"><b>32</b><i></i><span>Qui</span></div>
+                  <div class="distance" style="--km: 21"><b>21</b><i></i><span>Sex</span></div>
+                  <em>20</em>
+                </div>
+              </div>
+            </div>
+            <div class="lesson">
+              <h3>Em quais dias você bateu a meta?</h3>
+              <p class="issue">
+                A lista mostra todas as distâncias, mas você precisa comparar uma por uma com a meta no
+                rodapé.
+              </p>
+              <p class="solution">
+                Terça, quinta e sexta. A linha marca os 20 km. Os valores acima dela mostram em quais dias
+                você atingiu a meta, mesmo sem distinguir as cores.
+              </p>
+            </div>
+          </article>
+          <article class="study" data-topic="embarque" hidden>
+            <div class="original stage" role="group" aria-label="Antes">
+              <strong class="stamp">Antes</strong>
+              <div class="draft">
+                <strong>Passagem marítima · 047</strong>
+                <p>Partida<b>14h40</b></p>
+                <p>Origem<b>Recife</b></p>
+                <p>Destino<b>Itamaracá</b></p>
+                <p>Cais<b>3</b></p>
+                <p>Data<b>12 de julho</b></p>
+                <p>Fim do embarque<b>14h20</b></p>
+              </div>
+            </div>
+            <div class="revision stage" role="group" aria-label="Depois">
+              <strong class="stamp">Depois</strong>
+              <div class="ticket">
+                <div class="ticket-top">
+                  <div class="pair">
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="5" width="18" height="16" rx="4" />
+                      <path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2" /></svg
+                    >12 de julho <b>Bilhete 047</b>
+                  </div>
+                  <h3>
+                    Recife
+                    <svg
+                      width="30"
+                      height="30"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 12h16m-7-7 7 7-7 7" />
+                    </svg>
+                    Itamaracá
+                  </h3>
+                  <svg class="water" viewBox="0 0 400 72" aria-hidden="true">
+                    <circle cx="278" cy="49" r="36" fill="#ffdd5e" />
+                    <path d="M0 49q70-28 163-4t237-7v40H0Z" fill="#47beb6" />
+                    <path d="M0 61q80-19 180 0t220-9v30H0Z" fill="#004d69" />
+                    <path fill="white" d="M94 0v41H62ZM98 15l24 26H98ZM57 44h72l-13 10H66Z" />
+                  </svg>
+                </div>
+                <div class="boarding">
+                  <div>Fim do embarque<strong>14h20</strong></div>
+                  <div>Cais<strong>3</strong></div>
+                </div>
+                <p>O barco parte às 14h40.</p>
+              </div>
+            </div>
+            <div class="lesson">
+              <h3>Onde e quando você embarca?</h3>
+              <p class="issue">
+                O horário do barco aparece antes do fechamento do portão. O cais fica no meio dos dados da
+                passagem.
+              </p>
+              <p class="solution">
+                O embarque encerra às 14h20 no cais 3. O bilhete destaca o prazo junto ao local e deixa a
+                partida em segundo plano.
+              </p>
+            </div>
+          </article>
+          <article class="study" data-topic="lavanderia" hidden>
+            <div class="original stage" role="group" aria-label="Antes">
+              <strong class="stamp">Antes</strong>
+              <div class="draft">
+                <strong>Lavanderia · 3 ciclos</strong>
+                <p>Máquina 02 · Davi<b>18 min</b></p>
+                <p>Máquina 04 · Bia<b>7 min</b></p>
+                <p>Máquina 06 · Lia<b>Finalizado</b></p>
+                <small>Retirar ao fim do ciclo</small>
+              </div>
+            </div>
+            <div class="revision stage" role="group" aria-label="Depois">
+              <strong class="stamp">Depois</strong>
+              <div class="wash">
+                <div class="pair"><strong>Lavanderia</strong><span>3 ciclos</span></div>
+                <div class="ready">
+                  <div class="washer" aria-hidden="true">
+                    <i
+                      ><svg
+                        width="32"
+                        height="32"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m4 12 5 5L20 6" /></svg
+                    ></i>
+                  </div>
+                  <div>
+                    Máquina 06 · Lia
+                    <h3>Pronta para retirar</h3>
+                  </div>
+                </div>
+                <h4>Em andamento</h4>
+                <p>04 · Bia<b>7 min</b></p>
+                <p>02 · Davi<b>18 min</b></p>
+              </div>
+            </div>
+            <div class="lesson">
+              <h3>Qual máquina já pode ser esvaziada?</h3>
+              <p class="issue">
+                A ordem numérica obriga você a procurar, entre máquinas em uso, a única que terminou o ciclo.
+              </p>
+              <p class="solution">
+                A máquina 06 vem primeiro. O aviso de retirada fica ao lado do nome de quem deve buscar a
+                roupa. Os outros ciclos continuam visíveis.
+              </p>
+            </div>
+          </article>
+          <article class="study" data-topic="podcast" hidden>
+            <div class="original stage" role="group" aria-label="Antes">
+              <strong class="stamp">Antes</strong>
+              <div class="draft">
+                <strong>Biblioteca de áudio</strong>
+                <p>Episódio<b>28</b></p>
+                <p>Programa<b>Som de rua</b></p>
+                <p>Título<b>Feira de domingo</b></p>
+                <p>Duração<b>27 min</b></p>
+                <p>Posição<b>12 min</b></p>
+                <span class="mock">Reproduzir</span>
+              </div>
+            </div>
+            <div class="revision stage" role="group" aria-label="Depois">
+              <strong class="stamp">Depois</strong>
+              <div class="pod">
+                <div class="pair">
+                  <div class="cover-art" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+                  <strong>Som de rua<br />Ep. 28</strong>
+                </div>
+                <h3>Feira de domingo</h3>
+                <div class="waves" aria-hidden="true">
+                  <i style="height: 60%"></i><i style="height: 77%"></i><i style="height: 63%"></i
+                  ><i style="height: 38%"></i><i style="height: 36%"></i><i style="height: 54%"></i
+                  ><i style="height: 63%"></i><i style="height: 54%"></i><i style="height: 45%"></i
+                  ><i style="height: 48%"></i><i style="height: 42%"></i><i style="height: 13%"></i
+                  ><i style="height: -14%"></i><i style="height: -8%"></i><i style="height: 24%"></i
+                  ><i style="height: 49%"></i><i style="height: 55%"></i><i style="height: 59%"></i
+                  ><i style="height: 72%"></i><i style="height: 74%"></i><i style="height: 52%"></i
+                  ><i style="height: 29%"></i><i style="height: 32%"></i><i style="height: 54%"></i
+                  ><i style="height: 60%"></i><i style="height: 41%"></i><i style="height: 24%"></i
+                  ><i style="height: 21%"></i><i style="height: 19%"></i><i style="height: 4%"></i
+                  ><i style="height: -2%"></i><i style="height: 23%"></i><i style="height: 64%"></i
+                  ><i style="height: 83%"></i><i style="height: 73%"></i><i style="height: 60%"></i
+                  ><i style="height: 59%"></i><i style="height: 55%"></i><i style="height: 35%"></i
+                  ><i style="height: 19%"></i><i style="height: 29%"></i><i style="height: 50%"></i
+                  ><i style="height: 49%"></i><i style="height: 23%"></i><i style="height: 5%"></i
+                  ><i style="height: 10%"></i><i style="height: 23%"></i><i style="height: 26%"></i
+                  ><i style="height: 33%"></i><i style="height: 62%"></i><i style="height: 92%"></i
+                  ><i style="height: 91%"></i><i style="height: 61%"></i><i style="height: 36%"></i>
+                </div>
+                <div class="pair"><b>12 min</b><b>27 min</b></div>
+                <span class="mock">▶ &nbsp; Continuar aos 12 min</span>
+              </div>
+            </div>
+            <div class="lesson">
+              <h3>De onde o episódio vai continuar?</h3>
+              <p class="issue">
+                O tempo já ouvido fica misturado à duração total. O botão não informa se o episódio vai
+                recomeçar.
+              </p>
+              <p class="solution">
+                Você volta aos 12 minutos. A barra separa o trecho ouvido do restante e o comando de
+                reprodução confirma o ponto de retorno.
+              </p>
+            </div>
+          </article>
+          <article class="study" data-topic="frete" hidden>
+            <div class="original stage" role="group" aria-label="Antes">
+              <strong class="stamp">Antes</strong>
+              <div class="draft">
+                <strong>Livro · O jardim azul</strong>
+                <h3>R$ 74</h3>
+                <p>Frete<b>R$ 15</b></p>
+                <p>Prazo<b>3 dias úteis</b></p>
+                <p>Total<b>R$ 89</b></p>
+                <span class="mock">Avançar</span>
+              </div>
+            </div>
+            <div class="revision stage" role="group" aria-label="Depois">
+              <strong class="stamp">Depois</strong>
+              <div class="book">
+                <div class="pair">
+                  <div class="book-cover" aria-hidden="true"><b></b></div>
+                  <div>
+                    Livro impresso
+                    <h3>O jardim azul</h3>
+                  </div>
+                </div>
+                <p>Livro<b>R$ 74</b></p>
+                <p>Frete · 3 dias úteis<b>R$ 15</b></p>
+                <div class="pair payable">Total <strong>R$ 89</strong></div>
+                <span class="mock"
+                  >Revisar compra
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+                ></span>
+              </div>
+            </div>
+            <div class="lesson">
+              <h3>Quanto você vai pagar com a entrega?</h3>
+              <p class="issue">
+                O valor em destaque é o do produto. Para saber a cobrança final, você precisa somar o frete ou
+                procurar a última linha.
+              </p>
+              <p class="solution">
+                O total de R$ 89 aparece junto à ação. Livro, entrega e prazo continuam disponíveis para
+                conferir a compra.
+              </p>
+            </div>
+          </article>
+        </div>
+        <span role="status" class="sr-only" id="study-status"></span>
+        <p class="disclaimer">
+          Os exemplos são fictícios. As ações dentro das ilustrações são demonstrativas.
+        </p>
+      </section>
+    </main>
+    <footer>Projetos fictícios · Demonstrações locais<a href="#topo">Voltar ao topo ↑</a></footer>
+  </body>
+</html>

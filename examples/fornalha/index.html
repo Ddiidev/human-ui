@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fornalha · Pizza da casa</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../index.html"
+        ><svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 12H4m7-7-7 7 7 7" />
+        </svg>
+        Coleção</a
+      >
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 54 64">
+          <path
+            fill="currentColor"
+            d="M28 1c8 13 2 18 11 23q2-4 1-11c17 15 17 41-5 48C3 72-14 31 18 14l-1 15c7-4 12-16 11-28Z"
+          />
+          <path fill="#ffcf35" d="M23 56q-17-8 5-26 16 23-5 26" /></svg
+        >Fornalha
+      </div>
+      <span class="pickup"
+        ><svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3.5 2" />
+        </svg>
+        Retirada em 30 min</span
+      >
+    </header>
+    <main>
+      <figure>
+        <img
+          src="pizza.png"
+          alt="Pizza de pepperoni com muçarela derretida, manjericão fresco e borda tostada."
+          width="1024"
+          height="1024"
+        />
+        <figcaption>48h<small>de fermentação</small></figcaption>
+      </figure>
+      <section class="order">
+        <div class="hot">
+          <svg aria-hidden="true" viewBox="0 0 42 40">
+            <path d="M2 29Q14 31 22 9 35 6 34 18 27 39 2 29" fill="currentColor" />
+            <path d="M29 12q2-9 10-8" fill="none" stroke="currentColor" stroke-width="4" />
+          </svg>
+          Picância leve
+        </div>
+        <h1>
+          Mel &amp;<br />
+          Pepperoni
+        </h1>
+        <p>Muçarela, pepperoni crocante, manjericão e um fio de mel picante sobre molho de tomate.</p>
+        <form>
+          <fieldset>
+            <legend>Escolha o tamanho</legend>
+            <label
+              ><input type="radio" name="size" value="42" /><span>25 cm<small>4 fatias</small></span></label
+            >
+            <label
+              ><input type="radio" name="size" value="58" checked /><span
+                >30 cm<small>6 fatias</small></span
+              ></label
+            >
+            <label
+              ><input type="radio" name="size" value="72" /><span>35 cm<small>8 fatias</small></span></label
+            >
+          </fieldset>
+          <div class="line">
+            <div class="counter">
+              <button type="button" id="minus" aria-label="Retirar uma pizza" disabled>−</button
+              ><output id="qty">1</output
+              ><button type="button" id="plus" aria-label="Adicionar uma pizza">+</button>
+            </div>
+            <button type="submit" class="cta">
+              Revisar <span id="price" aria-live="polite">R$ 58</span
+              ><svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16m-7-7 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </form>
+        <p class="foot">Contém trigo e leite. Pedido fictício para retirada.</p>
+      </section>
+    </main>
+    <dialog aria-labelledby="review-title">
+      <h2 id="review-title">Seu pedido</h2>
+      <p id="summary"></p>
+      <p>Retirada no balcão em 30 minutos. Simulação sem cobrança.</p>
+      <div id="actions">
+        <button type="button" id="edit">Editar</button
+        ><button type="button" id="confirm" class="cta">
+          Confirmar
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m4 12 5 5L20 6" />
+          </svg>
+        </button>
+      </div>
+      <button class="cta" id="done" hidden>Montar outro pedido</button>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Perfil da trilha · Crista do Sol · Cume</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="profile">
+    <header>
+      <a class="brand" href="index.html"
+        ><svg width="54" height="36" viewBox="0 0 54 36" aria-hidden="true">
+          <path fill="currentColor" d="M0 33 19 3l6 10L13 33Zm18 0L36 3l18 30H42l-6-11-7 11Z" /></svg
+        >Cume</a
+      >
+      <a href="../index.html" class="back"
+        ><svg
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 12H4m7-7-7 7 7 7" />
+        </svg>
+        Coleção</a
+      >
+    </header>
+    <main>
+      <a href="index.html" class="return"
+        ><svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 12H4m7-7-7 7 7 7" />
+        </svg>
+        Crista do Sol</a
+      >
+      <div class="intro">
+        <div>
+          <p class="eyeline">Serra da Bruma · Trilha fictícia</p>
+          <h1>Perfil da trilha</h1>
+          <dl>
+            <div>
+              <dt>Distância</dt>
+              <dd>8,4 km</dd>
+            </div>
+            <div>
+              <dt>Tempo estimado</dt>
+              <dd>4h 20min</dd>
+            </div>
+            <div>
+              <dt>Ganho de elevação</dt>
+              <dd>620 m</dd>
+            </div>
+          </dl>
+        </div>
+        <img class="photo" src="serra.png" alt="Vista do cume da Serra da Bruma." />
+      </div>
+      <section aria-labelledby="chart-title">
+        <h2 id="chart-title">Elevação ao longo do percurso</h2>
+        <div class="plot">
+          <span>1.500 m</span><span>1.300 m</span><span>1.100 m</span><span>900 m</span>
+          <svg viewBox="0 0 840 200" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="shade" x2="0" y2="1">
+                <stop stop-color="#d3f953" />
+                <stop offset="1" stop-color="#678e60" stop-opacity=".22" />
+              </linearGradient>
+            </defs>
+            <polygon fill="url(#shade)" />
+            <polyline
+              fill="none"
+              stroke="#d3f953"
+              stroke-width="4"
+              stroke-linejoin="round"
+              vector-effect="non-scaling-stroke"
+            />
+          </svg>
+          <div class="pin"></div>
+          <input
+            type="range"
+            id="km"
+            aria-label="Distância percorrida"
+            min="0"
+            max="84"
+            value="57"
+            step="1"
+          />
+          <div class="axis">
+            <span>0 km</span><span>2,1</span><span>4,2</span><span>6,3</span><span>8,4 km</span>
+          </div>
+        </div>
+        <output for="km" id="reading"></output>
+        <p>Mova o controle sobre o gráfico ou use as setas para consultar a altitude a cada 100 metros.</p>
+      </section>
+    </main>
+    <script>
+      const points = [
+        [0, 900],
+        [0.4, 946],
+        [0.7, 930],
+        [1, 948],
+        [1.3, 980],
+        [1.6, 1030],
+        [1.9, 1060],
+        [2.1, 1110],
+        [2.4, 1095],
+        [2.7, 1130],
+        [3, 1170],
+        [3.3, 1230],
+        [3.6, 1260],
+        [3.9, 1290],
+        [4.2, 1350],
+        [4.5, 1330],
+        [4.8, 1363],
+        [5.1, 1386],
+        [5.4, 1448],
+        [5.7, 1469],
+        [6, 1400],
+        [6.3, 1380],
+        [6.6, 1270],
+        [6.9, 1230],
+        [7.2, 1200],
+        [7.5, 1090],
+        [7.8, 1040],
+        [8.1, 952],
+        [8.4, 900],
+      ];
+      const profile = points.map(([km, altitude]) => km * 100 + ',' + (1500 - altitude) / 3).join(' ');
+      for (const shape of document.querySelectorAll('.plot polygon, .plot polyline')) {
+        shape.setAttribute('points', profile);
+      }
+      const input = document.querySelector('#km');
+      function inspect() {
+        const km = Number(input.value) / 10;
+        const upper = Math.max(
+          1,
+          points.findIndex((p) => p[0] >= km),
+        );
+        const [x0, y0] = points[upper - 1],
+          [x1, y1] = points[upper];
+        const altitude = Math.round(y0 + ((y1 - y0) * (km - x0)) / (x1 - x0));
+        const label =
+          km.toLocaleString('pt-BR', { minimumFractionDigits: 1 }) +
+          ' km · ' +
+          altitude.toLocaleString('pt-BR') +
+          ' m de altitude';
+        const pin = document.querySelector('.pin');
+        pin.style.left = (km / 8.4) * 100 + '%';
+        pin.style.top = (1500 - altitude) / 6 + '%';
+        document.querySelector('#reading').value = label;
+        input.setAttribute('aria-valuetext', label);
+      }
+      input.oninput = inspect;
+      inspect();
+    </script>
+  </body>
+</html>
