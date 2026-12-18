@@ -121,115 +121,32 @@ header {
   transform: translateY(4px);
   box-shadow: inset 0 3px 8px #39291244;
 }
-[data-edition='clube'] body {
-  --lime: #cfff50;
-  --pink: #f78bbb;
-  --violet: #8e86fa;
-  --muted: #dbceff;
-  background: radial-gradient(ellipse at 88% 26%, #43228b, transparent 62%), #160d31;
-  font-family: Bahnschrift, Arial, sans-serif;
-}
-[data-edition='clube'] h1 {
-  color: var(--lime);
-  text-transform: uppercase;
-  font-family: 'Arial Black', Arial, sans-serif;
-  font-style: italic;
-  font-size: clamp(29px, 6.5vw, 78px);
-}
-[data-edition='clube'] .instrument {
-  background: #1b1038;
-  border: 2px solid #6c57c0;
-  border-radius: 30px;
-}
-[data-edition='clube'] .tempo,
-[data-edition='clube'] .display {
-  background: #160d31;
-  border-color: #6c57c0;
-}
-[data-edition='clube'] .grid {
-  grid-template-columns: 26px repeat(4, minmax(0, 1fr));
-  gap: clamp(4px, 1vw, 14px);
-}
-[data-edition='clube'] :is(.row, .grid-labels) {
-  grid-template-columns: 100%;
-  grid-template-rows: 34px repeat(8, minmax(44px, 5vh));
-  gap: 6px;
-}
-[data-edition='clube'] .grid-labels span:first-child {
-  display: block;
-}
-[data-edition='clube'] .row strong {
-  justify-content: center;
-  gap: 6px;
-}
-[data-edition='clube'] .instrument-icon {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 0;
-}
-[data-edition='clube'] .step {
-  height: 100%;
-  border-radius: 50px;
-  border-color: transparent;
-}
-[data-edition='clube'] .step:not(.on) {
-  background: #392665;
-}
-[data-edition='clube'] .step.on:after {
-  border-radius: 12px;
-  width: 25%;
-  height: 5px;
-}
-[data-edition='clube'] .step.current {
-  box-shadow:
-    inset 0 0 0 3px white,
-    0 0 17px #ac94ff;
-}
-[data-motion='on'][data-edition='clube'] .step.current.on {
-  animation: pulse-pad 0.16s ease-out;
-}
-@keyframes pulse-pad {
-  from {
-    transform: scale(0.88);
-    filter: brightness(1.7);
-  }
-}
-[data-edition='clube'] .play {
-  background: var(--lime);
-  border-radius: 50px;
-  box-shadow: none;
-}
-[data-edition='clube'] .controls :is(button, select) {
-  border-color: #9588ff;
-  background: #362667;
-}
-:is([data-edition='clube'], [data-edition='fita']) .play:hover {
+[data-edition='fita'] .play:hover {
   filter: brightness(1.12);
 }
 @media (min-width: 960px) {
-  :is([data-edition='clube'], [data-edition='fita']) .instrument {
+  [data-edition='fita'] .instrument {
     display: grid;
     grid-template-columns: 245px 1fr;
     gap: 24px;
     align-items: center;
   }
-  :is([data-edition='clube'], [data-edition='fita']) .instrument-head {
+  [data-edition='fita'] .instrument-head {
     display: grid;
     grid-template-columns: 100%;
     margin: 0;
     align-self: end;
   }
-  :is([data-edition='clube'], [data-edition='fita']) .controls {
+  [data-edition='fita'] .controls {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     align-self: start;
     margin: 0;
   }
-  :is([data-edition='clube'], [data-edition='fita']) .controls label {
+  [data-edition='fita'] .controls label {
     grid-column: 1/-1;
   }
-  :is([data-edition='clube'], [data-edition='fita']) .grid {
+  [data-edition='fita'] .grid {
     grid-area: 1/2/3/3;
   }
   [data-edition='fita'] :is(.row, .grid-labels) {
@@ -242,33 +159,8 @@ header {
   [data-edition='fita'] .step {
     height: 70px;
   }
-  [data-edition='clube'] .instrument {
-    grid-template-columns: 1fr 30%;
-  }
-  [data-edition='clube'] .grid {
-    grid-column: 1;
-  }
-  [data-edition='clube'] .display {
-    flex-direction: column-reverse;
-    padding: 25px;
-  }
-  [data-edition='clube'] .display span {
-    font-size: 25px;
-  }
 }
 @media (max-width: 600px) {
-  [data-edition='clube'] h1 {
-    font-size: clamp(29px, 8.2vw, 48px);
-  }
-  [data-edition='clube'] .instrument-icon {
-    display: none;
-  }
-  [data-edition='clube'] .row strong {
-    font-size: clamp(13px, 3.7vw, 17px);
-  }
-  [data-edition='clube'] .grid {
-    grid-template-columns: 16px repeat(4, minmax(0, 1fr));
-  }
   [data-edition='fita'] .grid {
     gap: 20px;
   }

@@ -140,7 +140,6 @@ const player = document.querySelector('#play-toggle');
 player.onclick = () => {
   playing = !playing;
   player.setAttribute('aria-pressed', playing);
-  player.querySelector('.play-icon').textContent = playing ? 'Ⅱ' : '▶';
   player.querySelector('span:last-child').textContent = playing ? 'Pausar' : 'Reproduzir';
   if (playing) tick();
   else {
@@ -149,7 +148,42 @@ player.onclick = () => {
     wave(-1);
   }
 };
-bpm.oninput = () => (document.querySelector('#bpm-value').value = bpm.value);
+function updateTempo() {
+  document.querySelector('#bpm-value').value = bpm.value;
+  const progress = (bpm.value - bpm.min) / (bpm.max - bpm.min);
+  bpm.style.setProperty('--tempo-progress', `${progress * 100}%`);
+}
+bpm.addEventListener('input', updateTempo);
+updateTempo();
+
+const toolbar = document.querySelector('.clube-toolbar');
+const directionNav = document.querySelector('#directions');
+const clubeItems = [
+  [document.querySelector('.logo'), directionNav],
+  [document.querySelector('#play-toggle'), toolbar],
+  [document.querySelector('.tempo'), toolbar],
+  [document.querySelector('.controls'), toolbar],
+].map(([element, destination]) => {
+  const home = document.createComment('Original position');
+  element.before(home);
+  return { element, destination, home };
+});
+
+function positionClubeControls() {
+  const isClube = document.documentElement.dataset.edition === 'clube';
+  const focused = document.activeElement;
+  for (const { element, destination, home } of clubeItems) {
+    if (isClube) destination.append(element);
+    else home.after(element);
+  }
+  toolbar.hidden = !isClube;
+  if (focused !== document.body && document.activeElement !== focused) {
+    focused.focus({ preventScroll: true });
+  }
+}
+
+document.addEventListener('directionchange', positionClubeControls);
+positionClubeControls();
 preset.onchange = () => {
   snapshot();
   load(preset.value, patterns[preset.value]);

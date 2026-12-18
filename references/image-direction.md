@@ -20,15 +20,13 @@ Before generating, use the agreed [brief](reference-skill-ux.md). Choose the rou
 
 If no authorized generator is available, provide three bounded text directions by default. Use a code-native prototype only if the requested deliverable includes one. Label the fallback and report how many images were actually generated when a tool returns partial results. This fallback never applies to `no_img`.
 
-## Generate three comparable previews
+## Generate comparable previews
 
-Keep the product, route, task content, viewport, state and client boundaries fixed. Give each preview one primary question to answer.
+Keep the product, route, task content, viewport, state and client boundaries fixed. Give each preview its own [art direction](visual-language.md#make-variations-distinct). Choose the contrasting premises from this brief. Each should have a different focal arrangement and type hierarchy, supported by its own palette, material and motion plan. For a controlled comparison, keep the rest of the design fixed around the requested variable.
 
-- **A — hierarchy.** Preserve the strongest reference relationship and test composition, grouping, density or reading order.
-- **B — treatment.** Preserve A's composition and hierarchy while varying type, surface, light or material within brand constraints. Use A as a secondary input when the tool supports it and the design benefits from a controlled comparison.
-- **C — product tradeoff.** Explore a task property such as scanability, navigation, comparison, or procedural clarity within the agreed scope. Show a different arrangement of the same task and state.
+For typography or detailed component proposals, use a rendered browser specimen or prototype image. Load the researched font, use real content and show the controls at their intended size. Check the font actually loaded and identify any estimated behavior. A generated concept may show the broader direction alongside the exact specimen.
 
-Use the same brief for all three. Inspect each image for visible constraints and legible task content before showing it. Show the three together or use the tool's supported presentation. In accompanying text, describe their common viewport and constraints, explain the differences, and recommend one with a short task-based rationale. Ask one consequential question if the choice is open.
+Use the same base brief for the set. Inspect each image for visible constraints and legible task content before showing it. Present the set together using the tool's supported presentation. Explain each direction's visual and motion decisions and recommend one with a short task-based rationale. Verify movement in a running implementation when one is requested.
 
 Generation brief:
 
@@ -36,15 +34,13 @@ Generation brief:
 Interface direction preview for [product], used by [audience] to [task].
 Representative route and state: [route/state].
 Viewport/aspect ratio: [dimensions]. Language/content: [actual copy or content constraints].
-Fixed across all three: [task, content, tokens, brand limits, prohibited changes].
-Variant A: [hierarchy/composition decision].
-Variant B: [surface/type/light/material decision while preserving A].
-Variant C: [one concrete product tradeoff, such as scanability or recovery].
-Motion intent: [trigger/response notes]; a still image cannot validate movement.
+Fixed across the set: [task, content, state, brand limits and required tokens].
+This variant: [visual premise, focal arrangement, type roles, palette and material].
+Motion to describe alongside the image: [trigger, region, response and reduced-motion behavior].
 Output: one concept image for this variant. Keep annotations in accompanying text.
 ```
 
-When using supplied images, inspect them first and pass them through the selected tool's supported reference mechanism. Follow [visual references](visual-reference.md) for source and inspection details. For an example brief, keep a pizza, size choices, price and pickup state fixed. Compare a product-led split, a material change to that split and an option-led arrangement.
+When using supplied images, inspect them first and pass them through the selected tool's supported reference mechanism. Follow [visual references](visual-reference.md) for source and inspection details. For a pizza-order brief, keep the pizza, size choices, price and pickup state fixed. Compare a street menu with a dominant product crop, a charcoal oven scene behind a left-aligned menu and a cantina composition with a separate order slip.
 
 ## Feedback and revision
 

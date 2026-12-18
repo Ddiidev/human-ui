@@ -26,6 +26,20 @@ For changed components, capture purpose, variants, actual states, keyboard and f
 
 For tokens, preserve names, units and terminology where possible. A new role needs a consumer and a rationale. A global change requires a check of affected surfaces and themes. Review the component in context with its real content and states using [implementation review](implementation-review.md).
 
+## Controls as a family
+
+Start with the controls the task needs. Put repeated visual or behavioral rules into the existing primitives. Use variables for shared spacing, type, state colors, divider, focus and motion. Define a local variant when geometry or behavior carries meaning. A container can be open, divided or enclosed depending on its role. A reader card, a panel and an interactive pad can share typography and spacing while keeping different edges and depths.
+
+| Component | Design and verification |
+| --- | --- |
+| Button | Set primary and secondary roles. Compare default, hover, pressed, keyboard focus and disabled. Check loading or toggle feedback where the action has those states. |
+| Selector | Keep the label, selected value and affordance visible. Style the native select's closed state as needed. Use a custom widget only when native behavior cannot meet a task requirement, and verify opening, selection, dismissal and keyboard return. |
+| Range | Keep a labeled native range for a single continuous value when it fits. Design track, filled region, thumb, value and focus together. Verify keyboard increments, touch, bounds and contrast. Follow [WAI slider guidance](https://www.w3.org/WAI/ARIA/apg/patterns/slider/) when implementing custom behavior. |
+| Icon | Reuse one family with consistent sizing, stroke, weight and optical alignment. Use a real vector or an existing icon component for play, pause and other actions. Use text where it clarifies intent and keep a programmatic name when the icon stands alone. |
+| Card, panel and pad | Give each a reason for its boundary, fill or elevation. Use whitespace and dividers for groups that only need structure. Use clear geometry or state marks for surfaces that can be pressed. |
+
+Capture a representative screen with these controls side by side and inspect them at normal size. Exercise the states in the browser using keyboard and touch where applicable. Review the shared visual decisions and confirm that each component remains recognizable by function. See [Spectrum design tokens](https://spectrum.adobe.com/foundations/design-data/design-tokens) and [GOV.UK component examples](https://design-system.service.gov.uk/components/).
+
 ## Reconcile documentation with implementation
 
 Update affected sections of an existing system document in each implementation iteration; include only actual changes and short rationale. Preserve its language and structure. No changelog entry for unchanged rules; no invented states.

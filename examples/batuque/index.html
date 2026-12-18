@@ -9,6 +9,7 @@
     <script src="app.js" defer></script>
     <link rel="stylesheet" href="versions.css" />
     <link rel="stylesheet" href="../directions.css" />
+    <link rel="stylesheet" href="clube.css" />
   </head>
   <body>
     <a class="skip" href="#main">Pular para o sequenciador</a>
@@ -27,11 +28,13 @@
           <h1>Sequenciador</h1>
         </div>
         <div class="tempo">
-          <label for="bpm">BPM</label><output id="bpm-value" for="bpm">104</output
+          <label for="bpm"><span class="tempo-short">BPM</span><span class="tempo-long">Andamento</span></label><span class="tempo-reading"><output id="bpm-value" for="bpm">104</output><small>BPM</small></span
           ><input id="bpm" type="range" min="60" max="180" value="104" />
+          <div class="tempo-scale" aria-hidden="true"><span>60</span><span>180</span></div>
         </div>
       </section>
       <section class="instrument" aria-label="Instrumento Batuque">
+        <div class="clube-toolbar" hidden></div>
         <div class="instrument-head">
           <div class="display">
             <svg
@@ -46,7 +49,10 @@
             ><span id="position">8 passos</span>
           </div>
           <button id="play-toggle" class="play" type="button" aria-pressed="false">
-            <span class="play-icon">▶</span><span>Reproduzir</span>
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path class="icon-play" d="M7 4.5v15L19 12Z" />
+              <path class="icon-pause" d="M7 5h4v14H7zm7 0h4v14h-4z" />
+            </svg><span>Reproduzir</span>
           </button>
         </div>
         <div

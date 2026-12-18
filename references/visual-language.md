@@ -33,9 +33,22 @@ When asked for a designer's treatment or distinct versions, start with the subje
 4. **Material.** Build a recognizable graphic, texture, crop or light treatment from the subject. Verify that it still works at thumbnail scale. Keep controls legible over it.
 5. **Sequence.** Decide how the transition into the next section follows the art direction. Try a printed sheet sliding into place, a photo moving within its frame or a luminous shape changing scale. Check intermediate scroll positions and a motion-free version.
 
-When presenting alternatives, hold the task, content and device constant. Use different layout, type and media relationships for genuinely different directions. To isolate a single variable, explicitly hold the other choices steady. Include a concise rationale when the user wants to compare or learn. A visual guide belongs in a study or handoff unless it serves the product itself.
+## Make variations distinct
 
-The [Dobra study](../examples/dobra/index.html) demonstrates this with one fictional fair. Its guide names the palette, type and scroll response. See the [annotated comparison](visual-library.md#one-event-three-directions) only after establishing the task's own idea.
+Give each direction a visual premise drawn from the subject. Keep the task, content, data, brand constraints and representative state shared. Compare the results side by side at the same viewport and scale.
+
+| Decision | Specify for each direction |
+| --- | --- |
+| Composition | Focal point, grouping, alignment and relationship between content, media and action. Decide how those relationships reflow on a narrow screen. |
+| Typography | Display and reading faces, roles, weights, scale and fallbacks. When a brand fixes the families, give each direction a distinct hierarchy, measure and rhythm within those faces. |
+| Palette and material | Color roles for ground, text, actions and state, plus a graphic, crop or surface treatment that belongs to the subject. |
+| Motion | A signature movement that follows the composition. Name the trigger, region, response, timing and reduced-motion behavior. Choose the relevant layer, such as control feedback in an instrument or a scroll reveal in a story. Apply the [motion guidance](dna-motion.md) to any ambient effects. |
+
+Compare without the option names and with color muted. Each pair should still have a recognizably different composition and type hierarchy. Review their actual motion separately at the same point in the task. If two directions read alike, revise their visual premise, grouping or movement before showing the set. If the request is a controlled comparison of one trait, hold the other decisions steady.
+
+Share a short rationale or a visual guide when the deliverable calls for comparison. If variants run in the same interface, share content and behavior where possible. Keep the user's selection or work in progress when they switch. When a layout changes the spatial meaning of a control, align its interaction with the new arrangement.
+
+After defining your own premise, use the [visual library](visual-library.md#compare-the-same-task-across-directions) to check specific decisions. Dobra gives one fair the cadence of a folding poster, a photo essay or an opening light field. Broto changes the encoding from a curve to hourly bars with the same exact readings. Batuque rotates the time axis and remaps the arrow keys while keeping the edited beat.
 
 ## Worked brief: minimalist + subtle glow + modern background
 

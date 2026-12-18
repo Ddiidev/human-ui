@@ -74,6 +74,22 @@ Use these working prompts to test a design choice against the task and context.
 
 ## Choose the structure from the job
 
+### Route by page purpose
+
+For an unclear brief, start with one question: “Qual é a finalidade desta página e o que a pessoa deve conseguir fazer nela?” Offer only the likely options and give a recommendation based on the known audience and entry point. If the same site serves several goals, choose the main goal for this route and place secondary goals where they support it.
+
+| Purpose | Design for | Evidence and success signal |
+| --- | --- | --- |
+| Campaign or lead generation | Match the promise and audience of the traffic source. Show the offer, proof and commitment next to the main action. Ask for the minimum information needed to follow up. | Use proof the business can substantiate. Measure completed, qualified enquiries against the campaign's goal. |
+| SaaS evaluation and pricing | Show the workflow and its outcome using a real demo or clearly labeled example. Explain limits, billing unit, trial terms and next step where the buyer compares plans. | Check whether a prospective customer can explain the differences and choose a suitable next step. |
+| SaaS onboarding | Identify the first useful result. Provide the necessary setup near the task, show progress when setup spans real steps and let the user return where applicable. | Observe completion and time to first useful result. Track signup separately. |
+| SaaS workspace or internal tool | Prioritize frequent tasks, visible status, predictable shortcuts and recovery. Use a dashboard only if an overview supports a decision. | Observe the main task and recovery path with realistic states and permissions. |
+| Catalog, editorial or service page | Choose discovery, reading or completion. Give categories and comparable fields, readable narrative, or clear eligibility and next steps as the task requires. | Observe whether people find the right item, understand the answer or complete the service. |
+
+Record the audience, entry context, structure, primary task and what completion looks like. Ask about acquisition source, proof, billing or an activation event only if that answer changes the design. Treat performance improvements as hypotheses to validate. See [landing page relevance](https://support.google.com/google-ads/answer/6167118) and [catalog discovery](https://baymard.com/research-articles/inferring-product-catalog-from-homepage).
+
+### Common task structures
+
 - Repeated operations → rows, stable columns, visible status and exceptions. Use a dashboard when the overview itself supports a decision.
 - Reading → readable measure, provenance and clear headings. Reserve enclosed regions for content with a distinct function.
 - Comparison → comparable attributes, totals/units, selected criteria and next action.

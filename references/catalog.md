@@ -41,6 +41,8 @@ Optional DNA: [surfaces](dna-surfaces.md), [composition](dna-composition.md). Se
 - Select a visual encoding, design labels and verify data or chart interactions with [charts](charts.md).
 
 - Product decisions, client interview and flow: [product UX](reference-skill-ux.md).
+- Page purpose, marketing and SaaS workflows: [route by page purpose](reference-skill-ux.md#route-by-page-purpose).
+- Color relationships, composition and researched type in context: [applied visual design](applied-visual-design.md).
 - Scroll effects, interaction feedback and atmosphere: [motion](dna-motion.md). Continuity across screens and pages: [navigation transitions](navigation-motion.md).
 - Extract hierarchy, treatment, states and responsive behavior from a supplied or existing interface: [visual references](visual-reference.md).
 - Inspect one concrete relationship in the [visual library](visual-library.md). For interchangeable styling use [before and after comparisons](generic-patterns.md).

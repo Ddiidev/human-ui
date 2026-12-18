@@ -168,11 +168,11 @@
       {
         slug: 'clube',
         name: 'Clube',
-        colors: '160D31 CFFF50 F78BBB 8E86FA',
-        type: 'Bahnschrift e Arial Black',
+        colors: 'E9EDE2 1D342A 164634 D9E4D7',
+        type: 'IBM Plex Sans',
         intent:
           'O tempo desce em oito linhas. As quatro colunas de instrumentos permitem ler a sequência como uma pista vertical.',
-        motion: 'A luz percorre as linhas de cima para baixo e os blocos ativos pulsam no tempo.',
+        motion: 'Um contorno acompanha o passo atual de cima para baixo.',
       },
     ],
   };

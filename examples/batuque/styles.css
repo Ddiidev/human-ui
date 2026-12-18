@@ -184,7 +184,16 @@ input[type='range'] {
   transform: translateY(1px);
 }
 .play-icon {
-  font-size: 20px;
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+}
+.play[aria-pressed='false'] .icon-pause,
+.play[aria-pressed='true'] .icon-play,
+.tempo-long,
+.tempo-reading small,
+.tempo-scale {
+  display: none;
 }
 .grid {
   display: grid;

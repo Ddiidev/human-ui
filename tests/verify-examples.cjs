@@ -129,7 +129,7 @@ async function localFile(route) {
     !url.href.startsWith(origin) ||
     !file.startsWith(examples + path.sep) ||
     file.split(path.sep).includes('node_modules') ||
-    !/\.(html|css|js|jpg|png|svg|webp)$/i.test(file) ||
+    !/\.(html|css|js|jpg|png|svg|webp|ttf)$/i.test(file) ||
     !fs.existsSync(file)
   ) {
     return route.fulfill({ status: 404, body: 'Outside demo fixtures' });
